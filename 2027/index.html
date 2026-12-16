@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lie-flat trip picker</title>
+<meta name="claude:search" content="An interactive trip planner comparing three ten night trips for two flown in lie-flat business class on credit card points: Europe, Dubai and South Africa. Pick a trip, switch hotel level, tick add-ons and watch the points and cash totals update, with a day by day plan and booking steps. Dark photo-led travel page, itinerary chooser, vacation planner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout idea: photo hero, a points wallet, three trip cards, then one live trip panel whose numbers react to every control. Single dark theme by choice. */
+:root{
+  --bg:#0b0d12; --panel:#12151d; --ink:#f4f1ec; --muted:#a9adb8; --line:rgba(255,255,255,.12);
+  --eu:#f4c06a; --db:#ff8a5b; --sa:#7fd6a0; --accent:var(--eu);
+  --display:"Gloock","Didot",Georgia,serif; --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:20px}
+.eyebrow{font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);transition:color .6s}
+.num{font-variant-numeric:tabular-nums}
+
+/* hero */
+.hero{position:relative;min-height:520px;overflow:hidden;display:grid;place-items:center;text-align:center;padding:90px 20px 70px}
+.slides{position:absolute;inset:0}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.1);transition:opacity 1.5s ease,transform 7s linear}
+.slides img.on{opacity:1;transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.45),rgba(11,13,18,.55) 55%,var(--bg) 99%)}
+.hero-in{position:relative;z-index:2;display:grid;gap:18px;justify-items:center;max-width:860px}
+.hero h1{font-size:clamp(2.7rem,10vw,6.2rem)}
+.hero h1 em{font-style:italic;color:var(--accent);transition:color .8s}
+.hero .sub{font-size:clamp(1.02rem,2.6vw,1.3rem);max-width:36ch;color:#e6e2dc}
+
+/* wallet */
+.wallet{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:-28px;position:relative;z-index:3}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:grid;gap:2px}
+.tile b{font-family:var(--display);font-weight:400;font-size:clamp(1.5rem,5vw,2.3rem);line-height:1.1}
+.tile span{color:var(--muted);font-size:.85rem}
+.tile.total b{color:var(--accent);transition:color .6s}
+.alert{margin-top:14px;border:1px solid var(--eu);background:rgba(244,192,106,.09);border-radius:16px;padding:14px 18px;font-size:.96rem}
+.alert b{color:var(--eu)}
+
+/* chooser */
+.intro{padding-block:64px 26px;display:grid;gap:12px;max-width:720px}
+.intro h2{font-size:clamp(2rem,6vw,3.2rem)}
+.intro p{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{position:relative;border:2px solid transparent;padding:0;border-radius:22px;overflow:hidden;aspect-ratio:3/4;background:#111;text-align:left;isolation:isolate;transition:border-color .3s,transform .3s}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.card:hover img{transform:scale(1.07)}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,.05) 60%);z-index:1}
+.card.sel{border-color:var(--c)}
+.card.flash{transform:scale(1.03);border-color:var(--c)}
+.c-body{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:20px;display:grid;gap:4px}
+.c-num{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--c)}
+.card h3{font-size:clamp(1.7rem,3.4vw,2.3rem)}
+.c-vibe{color:#ddd;font-size:.94rem}
+.c-meta{margin-top:6px;font-weight:700;font-size:.86rem;color:var(--c)}
+.fate{margin:22px auto 0;display:block;background:none;border:1px solid var(--line);border-radius:999px;padding:12px 22px;font-weight:700}
+.fate:hover{border-color:var(--accent)}
+
+/* trip panel */
+.trip{margin-top:54px;border-top:1px solid var(--line);padding-top:44px;display:grid;gap:34px}
+.t-head{display:grid;gap:12px}
+.t-head h2{font-size:clamp(2.3rem,8vw,4.4rem)}
+.t-head p{color:#ddd;max-width:60ch}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:2px}
+.stat b{font-size:1.25rem;font-weight:800;color:var(--accent)}
+.stat span{color:var(--muted);font-size:.8rem}
+h3.sec{font-size:1.65rem;margin-bottom:14px}
+
+.route{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.stop{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px;display:grid;gap:0;min-width:0}
+.stop b{font-weight:800}
+.stop span{font-size:.8rem;color:var(--muted)}
+.leg{align-self:center;font-size:.76rem;color:var(--accent);letter-spacing:.04em;white-space:nowrap}
+.leg::before{content:"";display:inline-block;width:18px;height:1px;background:var(--accent);vertical-align:middle;margin-right:6px}
+.leg::after{content:"";display:inline-block;width:18px;height:1px;background:var(--accent);vertical-align:middle;margin-left:6px}
+
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:12px;align-content:start}
+.box h4{margin:0;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{flex:1;background:none;border:0;padding:11px 8px;font-weight:700;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#14100a}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.opt:first-of-type{border-top:0}
+.opt input{width:22px;height:22px;margin-top:3px;accent-color:var(--accent);flex:none}
+.opt .o-t{flex:1;min-width:0}
+.opt .o-t small{display:block;color:var(--muted);font-size:.84rem;line-height:1.4}
+.opt .o-p{font-weight:800;color:var(--accent);white-space:nowrap}
+
+.bar{display:flex;height:30px;border-radius:10px;overflow:hidden;background:#1c2029}
+.bar i{display:block;height:100%;transition:width .5s ease}
+.bar .amex{background:#8fb8ff}.bar .cap{background:var(--accent)}.bar .left{background:#2b3140}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.86rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+table{width:100%;border-collapse:collapse}
+td,th{padding:10px 0;border-top:1px solid var(--line);text-align:left;vertical-align:top;font-weight:500}
+td:last-child,th:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.tot td{font-weight:800;font-size:1.15rem;color:var(--accent);border-top:2px solid var(--accent)}
+td.pts{color:#8fb8ff}
+td.minus{color:var(--sa)}
+
+.days{display:grid;gap:8px}
+details.day{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+details.day[open]{border-color:var(--accent)}
+details.day summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:86px 1fr 18px;gap:12px;align-items:center}
+details.day summary::-webkit-details-marker{display:none}
+.d-n{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.d-t b{display:block;font-weight:800}
+.d-t span{color:var(--muted);font-size:.9rem}
+.chev{transition:transform .3s;color:var(--muted)}
+details[open] .chev{transform:rotate(90deg)}
+.d-body{padding:0 16px 16px;display:grid;gap:8px;color:#dcd8d2;font-size:.96rem}
+.d-body .row{display:grid;grid-template-columns:86px 1fr;gap:12px}
+.d-body .row em{font-style:normal;color:var(--muted);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;padding-top:3px}
+.tip{border-left:2px solid var(--accent);padding-left:12px;color:var(--muted);font-size:.9rem}
+.bday{display:inline-block;margin-left:8px;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;background:var(--accent);color:#14100a;border-radius:999px;padding:2px 9px;font-weight:800;vertical-align:middle}
+
+.gal-wrap{position:relative}
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.shot{flex:0 0 min(78%,360px);min-width:0;scroll-snap-align:start;border-radius:18px;overflow:hidden;position:relative;aspect-ratio:4/5;background:#151922}
+.shot img{width:100%;height:100%;object-fit:cover}
+.shot figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 12px;background:linear-gradient(to top,rgba(0,0,0,.88),transparent);font-weight:700;font-size:.95rem}
+figure{margin:0}
+.gal-btns{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+.gal-btns button{width:44px;height:44px;border-radius:50%;background:var(--panel);border:1px solid var(--line);font-size:1.1rem}
+
+ol.steps{margin:0;padding-left:22px;display:grid;gap:10px}
+ol.steps li::marker{color:var(--accent);font-weight:800}
+.pick{background:var(--accent);color:#14100a;border:0;border-radius:999px;padding:16px 30px;font-weight:800;font-size:1.05rem;justify-self:start}
+.picked{font-weight:700;color:var(--accent)}
+
+.compare{margin-top:60px}
+.cmp{overflow-x:auto}
+.cmp table{min-width:560px}
+.cmp th{color:var(--muted);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.cmp td:last-child,.cmp th:last-child{text-align:left;white-space:normal}
+.foot{margin:56px 0 80px;color:var(--muted);font-size:.86rem;display:grid;gap:10px}
+.foot summary{cursor:pointer}
+.foot li{margin-bottom:4px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+
+@media (max-width:760px){
+  .cards{grid-template-columns:1fr}.card{aspect-ratio:16/10}
+  .stats{grid-template-columns:1fr 1fr}.controls{grid-template-columns:1fr}
+  .wallet{grid-template-columns:1fr 1fr}.wallet .total{grid-column:1/-1}
+  details.day summary{grid-template-columns:70px 1fr 14px}.d-body .row{grid-template-columns:1fr;gap:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="slides" id="slides"></div>
+  <div class="hero-in">
+    <div class="eyebrow">March 2027 · Two lie-flat seats · Paid with points</div>
+    <h1>How about <em id="heroWord">Europe?</em></h1>
+    <p class="sub">Three trips, ten nights each, business class both ways. Tap one and build it your way.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="wallet" aria-label="Points you have">
+    <div class="tile"><b class="num">350,000</b><span>Capital One miles</span></div>
+    <div class="tile"><b class="num">100,000</b><span>Amex points</span></div>
+    <div class="tile total"><b class="num">450,000</b><span>to spend on flights</span></div>
+  </section>
+  <div class="alert"><b>Time sensitive:</b> Air France has business class from Phoenix to Paris on sale for 45,000 miles each way, down from 60,000. It has to be booked by December 31, 2026 for travel through May 31, 2027. That sale is why Europe costs the fewest points below.</div>
+
+  <section class="intro">
+    <h2>Pick your trip</h2>
+    <p>Every option fits inside the 450,000 points. The numbers under each trip change as you switch hotel level and tick extras.</p>
+  </section>
+  <div class="cards" id="cards"></div>
+  <button class="fate" id="fate" type="button">Can't decide? Let fate pick</button>
+
+  <section class="trip" id="trip" aria-live="polite"></section>
+
+  <section class="compare">
+    <h3 class="sec">Side by side</h3>
+    <div class="cmp"><table id="cmp"></table></div>
+  </section>
+
+  <footer class="foot">
+    <p><b>Read this before booking.</b> Point prices are the published starting rates as of December 16, 2026. I have not checked live seat availability for two on any date. Award seats for two in March are limited, so find the seats first and only then move points. Transfers cannot be undone.</p>
+    <p>Cash figures are my estimates for two people in March and will move with dates and exchange rates. "Leftover points" assumes Capital One miles erase travel charges at 1 cent each, which is how Venture cards work.</p>
+    <details><summary>Photo credits</summary><ul id="credits"></ul></details>
+  </footer>
+</main>
+<canvas id="confetti"></canvas>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s), fmt=n=>'$'+Math.round(n).toLocaleString('en-US'), k=n=>Math.round(n/1000)+'k';
+const WALLET={amex:100000,cap:350000};
+const TRIPS=[
+{id:'europe',c:'var(--eu)',name:'Europe',sub:'Paris, the Alps and Italy',vibe:'Paris lights, snowy Alps, Lake Como, Tuscan wine, Rome',
+ hero:'eu-paris',card:'eu-jungfrau',nights:10,door:'12 days door to door',
+ blurb:'The only one with a nonstop from Phoenix. Land in Paris, ride trains through the Swiss Alps to Lake Como, eat your way down Italy, fly home from Rome.',
+ flight:'Air France, nonstop',seat:{promo:45000,std:60000},fees:1200,position:0,
+ flightNote:'Phoenix to Paris nonstop in a lie-flat suite, about 10 hours. Home from Rome with a short hop to Paris.',
+ route:[['Paris',3],['TGV + mountain train, 6 h'],['Grindelwald',2],['Scenic train, 5 h'],['Lake Como',1],['Train, 3.5 h'],['Florence',2],['Fast train, 1.5 h'],['Rome',2]],
+ hotels:{nice:3300,luxe:7750},moves:950,movesLabel:'Trains across France, Switzerland and Italy',ex:1350,food:{nice:2000,luxe:3200},
+ addons:[
+  {id:'jung',t:'Jungfraujoch, the Top of Europe',d:'Cog train to 11,333 ft, ice palace, glacier views',cash:480},
+  {id:'seine',t:'Seine dinner cruise',d:'Three courses floating past the Eiffel Tower',cash:260},
+  {id:'boat',t:'Private wooden boat on Lake Como',d:'One hour past the villas, just you two',cash:280},
+  {id:'balloon',t:'Hot air balloon over Tuscany',d:'Sunrise flight with prosecco breakfast',cash:650},
+  {id:'vat',t:'Vatican before it opens',d:'Sistine Chapel with almost nobody in it',cash:220}],
+ days:[
+  ['Day 1','Tue','Fly Phoenix to Paris','Lie-flat on Air France, nonstop',['Afternoon','Leave Sky Harbor around 4 pm. Champagne, a real dinner, then a flat bed.'],['Tip','Eat light and sleep right after dinner. You land at 10:30 am Paris time.']],
+  ['Day 2','Wed','Paris, first night','Le Marais, the Seine, the tower sparkling',['Afternoon','Drop bags, walk Le Marais, crepes and coffee.'],['Evening','Sunset along the Seine. The Eiffel Tower sparkles for five minutes at the top of every hour after dark.']],
+  ['Day 3','Thu','Paris, the classics','Louvre early, Montmartre at sunset',['Morning','Louvre at the 9 am entry, then the Tuileries garden.'],['Evening','Montmartre and Sacre-Coeur for sunset, dinner at a proper bistro.']],
+  ['Day 4','Fri','Versailles or wander','Your call, then a river dinner',['Morning','Palace of Versailles, or stay in town for Sainte-Chapelle and the Latin Quarter.'],['Evening','Seine dinner cruise if you ticked it.']],
+  ['Day 5','Sat','Into the Swiss Alps','High speed train, then up the mountain',['Day','TGV from Paris to Basel, then Interlaken and the little train up to Grindelwald.'],['Evening','Cheese fondue under the north face of the Eiger.']],
+  ['Day 6','Sun','On top of the Alps','Snow, glaciers, waterfalls, spa',['Morning','Jungfraujoch if you ticked it, or the First Cliff Walk.'],['Afternoon','Lauterbrunnen, the valley with 72 waterfalls. Hotel spa after.'],['Tip','March is still full winter up here. Bring a real jacket.']],
+  ['Day 7','Mon','Over the Alps to Lake Como','One of the great train days',['Day','Through the Lotschberg and Simplon tunnels into Italy, change in Milan, on to Varenna.'],['Evening','Ferry to Bellagio, aperitivo on the water.'],['Tip','Como is quiet in March. Some villas open mid month, so check dates.']],
+  ['Day 8','Tue','Florence','The Duomo and the bridge at dusk',['Day','Train to Florence by early afternoon. Climb the Duomo or just stare at it.'],['Evening','Ponte Vecchio at sunset, bistecca alla fiorentina for dinner.']],
+  ['Day 9','Wed','Tuscany','Wine estate lunch in the hills',['Day','Driver into Chianti: two wineries, a long lunch, San Gimignano on the way back.'],['Evening','Birthday dinner in Florence.'],'bday'],
+  ['Day 10','Thu','Florence to Rome','David in the morning, Trevi at night',['Morning','See David at the Accademia, then the fast train to Rome.'],['Evening','Pantheon, Trevi Fountain, carbonara in a side street.']],
+  ['Day 11','Fri','Rome','Colosseum, Forum, Trastevere',['Morning','Vatican early entry if you ticked it.'],['Afternoon','Guided Colosseum and Roman Forum.'],['Evening','Last dinner in Trastevere.']],
+  ['Day 12','Sat','Home','Rome to Paris to Phoenix',['Day','Short hop to Paris, then the nonstop home in a flat bed. You land the same afternoon.']]],
+ gal:[['eu-paris','The Eiffel Tower after dark'],['eu-louvre','The Louvre'],['eu-alps','Lauterbrunnen valley'],['eu-jungfrau','Grindelwald under the Eiger'],['eu-como','Varenna on Lake Como'],['eu-florence','Florence from above'],['eu-tuscany','Tuscany'],['eu-rome','The Colosseum']],
+ steps:['Open a free Flying Blue account at airfrance.us. One account can book both seats.','Search Phoenix to Paris, one way, 2 passengers, Business, paying with Miles. Use the month view and look for 45,000 mile days. The Phoenix flight runs about three days a week in winter, so check which days.','Search the way home separately: Rome to Phoenix. It should price the same and connect in Paris.','Only when both directions show for two, transfer points: all 100,000 Amex first, then Capital One for the rest. Both arrive right away.','Book and pay the taxes, about $600 per person round trip.','Sale seats cannot be changed, so lock the dates before you book. If sale days are gone, the normal 60,000 price still fits your points.'],
+ best:'Variety. Four very different places and the easiest flights.',wx:'Paris 55°F, Alps snowy, Italy 60°F'},
+
+{id:'dubai',c:'var(--db)',name:'Dubai',sub:'with the desert and Abu Dhabi',vibe:'Tallest tower on earth, desert dunes, beach clubs, wild luxury',
+ hero:'db-skyline',card:'db-desert',nights:10,door:'12 days door to door',
+ blurb:'Sunshine guaranteed. A sky-high city, a night in the dunes, the white marble mosque in Abu Dhabi and a finish on the Palm. Tick the Maldives to end it over the water.',
+ flight:'Qatar Qsuite',seat:{std:75000},fees:1400,position:500,
+ flightNote:'Qatar Airways Qsuite: a private suite with a closing door, and the middle pair turns into a double bed. Flies from Los Angeles, Dallas or Seattle, so there is a short hop from Phoenix first.',
+ route:[['Downtown Dubai',4],['Car, 1 h'],['Desert resort',1],['Car, 1.5 h'],['Abu Dhabi',2],['Car, 1.5 h'],['Palm Jumeirah',3]],
+ hotels:{nice:3550,luxe:8500},moves:450,movesLabel:'Drivers and taxis, Dubai to Abu Dhabi and back',ex:1550,food:{nice:1900,luxe:3400},
+ addons:[
+  {id:'sky',t:'Skydive over the Palm',d:'Two tandem jumps with video. The famous one.',cash:1500},
+  {id:'yacht',t:'Private yacht at sunset',d:'Two hours around the Marina and the Palm',cash:450},
+  {id:'heli',t:'Helicopter over the city',d:'17 minutes past Burj Khalifa and Burj Al Arab',cash:520},
+  {id:'bal',t:'Sunrise balloon over the dunes',d:'With falcons flying alongside',cash:600},
+  {id:'mald',t:'Add the Maldives, 4 nights',d:'Overwater villa, seaplane in, fly home from there',cash:6000,pts:20000,nights:4}],
+ days:[
+  ['Day 1','','Fly to Doha','Phoenix hop, then the Qsuite',['Day','Short flight to Los Angeles or Dallas, then about 15 hours in your own suite.'],['Tip','Ask for the middle seats facing backward. Those are the ones that join into a double bed.']],
+  ['Day 2','','Land in Dubai','One hour hop from Doha',['Evening','Check in Downtown with the Burj Khalifa out the window. Watch the fountain show and sleep.']],
+  ['Day 3','','Downtown','Top of the world at sunset',['Afternoon','Dubai Mall and its aquarium.'],['Evening','Burj Khalifa level 148 at sunset, dinner beside the fountains.']],
+  ['Day 4','','Old Dubai','Souks, the Creek, a 1 dirham boat',['Morning','Al Fahidi old quarter, breakfast at Arabian Tea House.'],['Afternoon','Cross the Creek on a wooden abra, then the gold and spice souks.'],['Evening','Museum of the Future.']],
+  ['Day 5','','Beach club day','Pool in the sky, Marina at night',['Day','Aura Skypool, the 360 degree infinity pool 50 floors up, or a beach club on the Palm.'],['Evening','Yacht at sunset if you ticked it, dinner in the Marina.']],
+  ['Day 6','','Into the desert','A night in the dunes',['Afternoon','Check into a desert resort. Heritage safari in vintage Land Rovers, falconry at golden hour.'],['Evening','Dinner under the stars.']],
+  ['Day 7','','Abu Dhabi','Balloon at dawn, Louvre by the sea',['Morning','Sunrise balloon if you ticked it, then drive to Abu Dhabi.'],['Afternoon','Louvre Abu Dhabi under its floating dome.']],
+  ['Day 8','','The Grand Mosque','White marble at golden hour',['Day','Ferrari World and the fastest roller coaster on earth, or the presidential palace.'],['Evening','Sheikh Zayed Grand Mosque as the lights come on.'],['Tip','Shoulders and knees covered at the mosque. They lend robes if needed.']],
+  ['Day 9','','The Palm','Waterpark, spa, birthday dinner',['Day','Move to Palm Jumeirah. Aquaventure waterpark or the spa.'],['Evening','Birthday dinner at the underwater restaurant.'],'bday'],
+  ['Day 10','','Big thrills','Jump out of a plane, or do not',['Morning','Skydive over the Palm if you ticked it.'],['Afternoon','Madinat Jumeirah canals and the Burj Al Arab view.'],['Evening','Sunset on Kite Beach.']],
+  ['Day 11','','Free day','Your call',['Day','Hatta mountains for kayaking, more beach, or shopping.']],
+  ['Day 12','','Home','Or on to the Maldives',['Day','Fly Dubai to Doha to the US. With the Maldives ticked, it is a 4 hour flight south and four nights over the lagoon first.']]],
+ gal:[['db-night','Burj Khalifa and Downtown at night'],['db-oldtown','Dubai Creek'],['db-marina','Dubai Marina'],['db-desert','The dunes at sunset'],['db-palm','Palm Jumeirah'],['db-maldives','The Maldives add-on']],
+ steps:['Open a free Qatar Airways Privilege Club account. The points there are called Avios.','On qatarairways.com tick "Book using Avios". Search Los Angeles, Dallas or Seattle to Dubai, 2 passengers, Business.','You want the 75,000 price. If it shows about 150,000 that is the Flexi price, skip that date.','Seats for two at the low price are scarce three months out. Check several dates and all three cities.','When both directions show, transfer 100,000 Amex plus 200,000 Capital One to Qatar and book. Fees run about $350 per person each way.','Buy the Phoenix hop last, with cash or leftover miles, and leave 4 hours or more to connect.','Backup: Emirates flies Los Angeles to Dubai nonstop with more seats, but it costs far more points and cash.'],
+ best:'Guaranteed sun, zero effort, big wow moments.',wx:'82°F and sunny every day'},
+
+{id:'south-africa',c:'var(--sa)',name:'South Africa',sub:'Cape Town, wine country, safari',vibe:'Table Mountain, penguins, vineyards, lions at sunrise',
+ hero:'sa-capetown',card:'sa-lions',nights:10,door:'14 days door to door',
+ blurb:'My pick for the really dope one. One of the best looking cities on earth, wine country an hour away, then three nights on safari watching the Big Five from an open truck.',
+ flight:'Qatar Qsuite',seat:{std:95000},fees:1400,position:500,
+ flightNote:'Qatar Airways Qsuite to Doha, then a second lie-flat flight down to Cape Town. It is the longest journey of the three. Home from Johannesburg.',
+ route:[['Cape Town',5],['Drive, 1 h'],['Franschhoek',2],['Flight, 2.5 h'],['Kruger safari lodge',3]],
+ hotels:{nice:5400,luxe:11700},moves:1200,movesLabel:'Flights to the safari and Johannesburg, rental car',ex:700,food:{nice:1200,luxe:2000},
+ addons:[
+  {id:'heli',t:'Helicopter around the Cape',d:'Table Mountain and the Twelve Apostles from the air',cash:420},
+  {id:'shark',t:'Cage dive with sharks',d:'Full day from Gansbaai',cash:380},
+  {id:'lodge',t:'Upgrade to a top Sabi Sand lodge',d:'The best leopard viewing in Africa, private plunge pool',cash:2400},
+  {id:'vic',t:'Add Victoria Falls, 2 nights',d:'The largest waterfall on earth, sunset river cruise',cash:1900,nights:2}],
+ days:[
+  ['Days 1-2','','Fly to Cape Town','Two lie-flat flights via Doha',['Day','Phoenix hop, then the Qsuite to Doha and a second flat bed down the length of Africa.'],['Tip','It is long. Sleep on the first flight and you land close to local time.']],
+  ['Day 3','','Hello, Cape Town','Sunset at Camps Bay',['Afternoon','Land late morning, check in, walk the V&A Waterfront.'],['Evening','Sundowners at Camps Bay with the Twelve Apostles behind you.']],
+  ['Day 4','','Table Mountain','Up first thing, colors after',['Morning','Cable car up Table Mountain before the cloud rolls in.'],['Afternoon','The painted houses of Bo-Kaap, lunch in town.']],
+  ['Day 5','','The Cape Peninsula','The best coastal drive there is',['Day','Chapman\'s Peak Drive, the Cape of Good Hope, then the penguin colony at Boulders Beach.'],['Tip','They drive on the left. It is easy, the roads are empty and wide.']],
+  ['Day 6','','Thrill day','Sharks, helicopter, or a sunrise hike',['Day','Shark cage dive or helicopter if you ticked them. Otherwise hike Lion\'s Head at sunrise and take the afternoon off.']],
+  ['Day 7','','Slow Cape day','Gardens, beach, long lunch',['Day','Kirstenbosch gardens, Constantia wine farms, Clifton beach.'],['Evening','Dinner on Bree Street.']],
+  ['Day 8','','Wine country','Franschhoek by tram',['Day','One hour drive to Franschhoek. Ride the wine tram between estates.']],
+  ['Day 9','','Vineyards and a big dinner','Stellenbosch and Babylonstoren',['Day','Babylonstoren farm and gardens, tastings in Stellenbosch.'],['Evening','Birthday dinner at one of the best restaurants in the country.'],'bday'],
+  ['Day 10','','Fly to the bush','First game drive by sunset',['Day','Fly to the Kruger area, lunch at the lodge.'],['Evening','First drive in an open Land Cruiser, drinks in the bush as the sun drops.']],
+  ['Day 11','','Safari','Dawn and dusk, the Big Five',['Morning','Up before sunrise for lions and leopards while it is cool.'],['Evening','Second drive, dinner around the fire.'],['Tip','Lodge price includes all meals, drinks and two drives a day.']],
+  ['Day 12','','Safari','On foot with a ranger',['Morning','Walking safari, tracking on foot.'],['Evening','Last sunset drive.']],
+  ['Days 13-14','','Home','Via Johannesburg and Doha',['Day','Final dawn drive, short flight to Johannesburg, then the Qsuite home overnight.']]],
+ gal:[['sa-capetown','Cape Town and Table Mountain'],['sa-chapman','Chapman\'s Peak Drive'],['sa-penguins','Penguins at Boulders Beach'],['sa-winelands','Franschhoek wine country'],['sa-lions','Lions in Kruger'],['sa-elephant','Elephants'],['sa-leopard','Leopard in Sabi Sand']],
+ steps:['Open a free Qatar Airways Privilege Club account.','On qatarairways.com tick "Book using Avios". Search Los Angeles, Dallas or Seattle to Cape Town, 2 passengers, Business. The price you want is 95,000 each.','Search home from Johannesburg to the same US city.','This one uses 380,000 of the 450,000 points, so there is little left over for hotels.','When both directions show, transfer 100,000 Amex plus 280,000 Capital One to Qatar and book. Fees about $350 per person each way.','Book the safari lodge right after flights. The good ones fill early.','Kruger is a low risk malaria area in March. Ask a doctor about tablets a few weeks before.'],
+ best:'The most unforgettable. Wildlife, scenery and food.',wx:'Cape Town 77°F and dry, safari 85°F and green'}
+];
+const BY=Object.fromEntries(TRIPS.map(t=>[t.id,t]));
+let S={trip:'europe',tier:'nice',promo:true,add:{}};
+
+function calc(t,s=S){
+  const on=t.addons.filter(a=>s.add[t.id+':'+a.id]);
+  const seat=(t.seat.promo&&s.promo)?t.seat.promo:t.seat.std;
+  const pts=seat*4+on.reduce((n,a)=>n+(a.pts||0),0);
+  const amex=Math.min(WALLET.amex,pts), cap=pts-amex, left=WALLET.amex+WALLET.cap-pts;
+  const hotels=t.hotels[s.tier], food=t.food[s.tier], extras=on.reduce((n,a)=>n+a.cash,0);
+  const credit=Math.min(left*0.01,hotels+t.moves);
+  const total=t.fees+t.position+hotels+t.moves+t.ex+food+extras-credit;
+  return {seat,pts,amex,cap,left,hotels,food,extras,credit,total,nights:t.nights+on.reduce((n,a)=>n+(a.nights||0),0),on};
+}
+const img=(key,alt)=>`<img src="img/${key}.jpg" alt="${alt||''}" loading="lazy" onerror="this.closest('figure')?this.closest('figure').remove():this.style.visibility='hidden'">`;
+
+function renderCards(){
+  $('#cards').innerHTML=TRIPS.map((t,i)=>{const c=calc(t);return `<button class="card${t.id===S.trip?' sel':''}" style="--c:${t.c}" data-trip="${t.id}" type="button" aria-pressed="${t.id===S.trip}">
+    ${img(t.card,'')}<div class="c-body"><div class="c-num">Option ${i+1}</div><h3>${t.name}</h3><div class="c-vibe">${t.vibe}</div><div class="c-meta num">${k(c.pts)} points · about ${fmt(c.total)} cash</div></div></button>`}).join('');
+}
+function renderTrip(){
+  const t=BY[S.trip], c=calc(t);
+  document.documentElement.style.setProperty('--accent',t.c);
+  $('#heroWord').textContent=t.name+'?';
+  const W=WALLET.amex+WALLET.cap;
+  $('#trip').innerHTML=`
+  <div class="t-head"><div class="eyebrow">${t.sub}</div><h2>${t.name}</h2><p>${t.blurb}</p></div>
+  <div class="stats">
+    <div class="stat"><b class="num">${c.nights} nights</b><span>${c.nights===t.nights?t.door:'with the extension'}</span></div>
+    <div class="stat"><b>${t.flight}</b><span>Lie-flat both ways</span></div>
+    <div class="stat"><b class="num">${c.pts.toLocaleString('en-US')}</b><span>points for two, round trip</span></div>
+    <div class="stat"><b class="num">${fmt(c.total)}</b><span>cash for two, everything else</span></div>
+  </div>
+  <div><h3 class="sec">The route</h3><div class="route">${t.route.map(r=>r.length>1?`<div class="stop"><b>${r[0]}</b><span>${r[1]} night${r[1]>1?'s':''}</span></div>`:`<div class="leg">${r[0]}</div>`).join('')}</div></div>
+  <div class="controls">
+    <div class="box"><h4>Hotel level</h4>
+      <div class="seg" role="group" aria-label="Hotel level"><button type="button" data-tier="nice" aria-pressed="${S.tier==='nice'}">Nice</button><button type="button" data-tier="luxe" aria-pressed="${S.tier==='luxe'}">Full luxury</button></div>
+      <p style="color:var(--muted);font-size:.88rem">${S.tier==='nice'?'Well located four star hotels with character.':'Five star all the way: the famous names and the best rooms.'}</p>
+      ${t.seat.promo?`<h4 style="margin-top:6px">Flight price</h4><div class="seg" role="group" aria-label="Flight price"><button type="button" data-promo="1" aria-pressed="${S.promo}">Sale, 45k a seat</button><button type="button" data-promo="0" aria-pressed="${!S.promo}">Normal, 60k</button></div><p style="color:var(--muted);font-size:.88rem">The sale ends December 31 and needs sale seats on your dates.</p>`:''}
+      <p style="font-size:.92rem">${t.flightNote}</p>
+    </div>
+    <div class="box"><h4>Add the fun stuff</h4>
+      ${t.addons.map(a=>`<label class="opt"><input type="checkbox" id="ad-${t.id}-${a.id}" data-add="${t.id}:${a.id}" ${S.add[t.id+':'+a.id]?'checked':''}><span class="o-t">${a.t}<small>${a.d}</small></span><span class="o-p num">+${fmt(a.cash)}</span></label>`).join('')}
+    </div>
+  </div>
+  <div class="box"><h4>Your points</h4>
+    <div class="bar" role="img" aria-label="${k(c.amex)} Amex and ${k(c.cap)} Capital One used, ${k(c.left)} left"><i class="amex" style="width:${c.amex/W*100}%"></i><i class="cap" style="width:${c.cap/W*100}%"></i><i class="left" style="width:${c.left/W*100}%"></i></div>
+    <div class="legend num"><span><i style="background:#8fb8ff"></i>Amex used ${c.amex.toLocaleString('en-US')}</span><span><i style="background:var(--accent)"></i>Capital One used ${c.cap.toLocaleString('en-US')}</span><span><i style="background:#2b3140"></i>Left over ${c.left.toLocaleString('en-US')}</span></div>
+    <p style="font-size:.92rem;color:var(--muted)">Four seats at ${c.seat.toLocaleString('en-US')} each. The leftover Capital One miles wipe ${fmt(c.credit)} of hotel and train charges off the card.</p>
+  </div>
+  <div class="box"><h4>What it costs, for two</h4><table>
+    <tr><td>Business class flights</td><td class="pts">${c.pts.toLocaleString('en-US')} pts</td></tr>
+    <tr><td>Taxes and fees on those tickets</td><td>${fmt(t.fees)}</td></tr>
+    ${t.position?`<tr><td>Phoenix to the departure city and back</td><td>${fmt(t.position)}</td></tr>`:''}
+    <tr><td>Hotels, ${t.nights} nights${S.tier==='luxe'?', full luxury':''}</td><td>${fmt(c.hotels)}</td></tr>
+    <tr><td>${t.movesLabel}</td><td>${fmt(t.moves)}</td></tr>
+    <tr><td>Planned excursions and the birthday dinner</td><td>${fmt(t.ex)}</td></tr>
+    <tr><td>Food and getting around</td><td>${fmt(c.food)}</td></tr>
+    ${c.on.map(a=>`<tr><td>${a.t}</td><td>${fmt(a.cash)}</td></tr>`).join('')}
+    <tr><td>Leftover points applied</td><td class="minus">-${fmt(c.credit)}</td></tr>
+    <tr class="tot"><td>Cash out of pocket</td><td>${fmt(c.total)}</td></tr></table>
+  </div>
+  <div><h3 class="sec">Day by day</h3><div class="days">${t.days.map((d,i)=>{const rows=d.slice(4).filter(x=>Array.isArray(x));const b=d.includes('bday');return `<details class="day"${i===1?' open':''}><summary><span class="d-n">${d[0]}${d[1]?' · '+d[1]:''}</span><span class="d-t"><b>${d[2]}${b?'<span class="bday">Birthday</span>':''}</b><span>${d[3]}</span></span><span class="chev">›</span></summary><div class="d-body">${rows.map(r=>r[0]==='Tip'?`<div class="tip">${r[1]}</div>`:`<div class="row"><em>${r[0]}</em><span>${r[1]}</span></div>`).join('')}</div></details>`}).join('')}</div></div>
+  <div><h3 class="sec">What it looks like</h3><div class="gal-wrap"><div class="gal" id="gal" tabindex="0">${t.gal.map(g=>`<figure class="shot">${img(g[0],g[1])}<figcaption>${g[1]}</figcaption></figure>`).join('')}</div><div class="gal-btns"><button type="button" data-gal="-1" aria-label="Previous photo">‹</button><button type="button" data-gal="1" aria-label="Next photo">›</button></div></div></div>
+  <div class="box"><h4>How to book the flights</h4><ol class="steps">${t.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div>
+  <div style="display:grid;gap:10px"><button class="pick" id="pick" type="button">This is the one</button><div class="picked" id="picked"></div></div>`;
+  showPicked();
+}
+function renderCmp(){
+  $('#cmp').innerHTML='<tr><th>Trip</th><th>Points</th><th>Cash for two</th><th>March weather</th><th>Best for</th></tr>'+TRIPS.map(t=>{const c=calc(t);return `<tr><td><b style="color:${t.c}">${t.name}</b><br><span style="color:var(--muted);font-size:.85rem">${c.nights} nights</span></td><td class="num">${c.pts.toLocaleString('en-US')}</td><td class="num">${fmt(c.total)}</td><td>${t.wx}</td><td>${t.best}</td></tr>`}).join('');
+}
+function render(){renderCards();renderTrip();renderCmp()}
+function showPicked(){let p=null;try{p=localStorage.getItem('trip-pick')}catch(e){} $('#picked').textContent=p&&BY[p]?'Picked: '+BY[p].name+'. Change your mind any time.':''}
+function select(id,scroll){if(!BY[id])return;S.trip=id;render();if(scroll)$('#trip').scrollIntoView({behavior:'smooth',block:'start'});if(location.hash!=='#'+id)history.replaceState(null,'','#'+id)}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.trip)select(b.dataset.trip,true);
+  else if(b.dataset.tier){S.tier=b.dataset.tier;render()}
+  else if(b.dataset.promo){S.promo=b.dataset.promo==='1';render()}
+  else if(b.dataset.gal){const g=$('#gal');g.scrollBy({left:+b.dataset.gal*(g.querySelector('.shot').offsetWidth+12),behavior:'smooth'})}
+  else if(b.id==='pick'){try{localStorage.setItem('trip-pick',S.trip)}catch(e){} showPicked();confetti()}
+  else if(b.id==='fate'){const cs=[...document.querySelectorAll('.card')];let i=0,n=10+Math.floor(Math.random()*3);const tick=()=>{cs.forEach(c=>c.classList.remove('flash'));cs[i%3].classList.add('flash');i++;if(i<n)setTimeout(tick,90+i*22);else select(cs[(i-1)%3].dataset.trip,true)};tick()}
+});
+document.addEventListener('change',e=>{const a=e.target.dataset&&e.target.dataset.add;if(a){S.add[a]=e.target.checked;const y=scrollY;render();scrollTo(0,y)}});
+document.addEventListener('keydown',e=>{if(e.target.id==='gal'&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();e.target.scrollBy({left:(e.key==='ArrowRight'?1:-1)*300,behavior:'smooth'})}});
+addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(BY[id]&&id!==S.trip)select(id)});
+
+function confetti(){const cv=$('#confetti'),x=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;const cols=['#f4c06a','#ff8a5b','#7fd6a0','#8fb8ff','#f4f1ec'];const P=[...Array(140)].map(()=>({x:innerWidth/2,y:innerHeight*.6,vx:(Math.random()-.5)*16,vy:-Math.random()*17-4,s:4+Math.random()*6,c:cols[Math.floor(Math.random()*5)],r:Math.random()*6}));let f=0;(function go(){x.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore()});if(++f<170)requestAnimationFrame(go);else x.clearRect(0,0,cv.width,cv.height)})()}
+
+function start(d){
+  if(d&&d.trip&&BY[d.trip])S=Object.assign(S,d);
+  const h=location.hash.slice(1);if(BY[h])S.trip=h;
+  $('#slides').innerHTML=TRIPS.map((t,i)=>`<img src="img/${t.hero}.jpg" alt="" class="${i===0?'on':''}" onerror="this.remove()">`).join('');
+  let si=0;setInterval(()=>{const im=[...document.querySelectorAll('#slides img')];if(im.length<2)return;im[si%im.length].classList.remove('on');si++;im[si%im.length].classList.add('on')},5200);
+  fetch('credits.json').then(r=>r.json()).then(c=>{$('#credits').innerHTML=c.map(x=>`<li><a href="${x.page}">${x.title}</a>, ${x.license}, via Wikimedia Commons</li>`).join('')}).catch(()=>{});
+  render();
+}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>
