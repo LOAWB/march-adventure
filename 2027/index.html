@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Paris, Athens and Santorini, March 2027</title>
-<meta property="og:title" content="Paris, Athens and Santorini, March 2027">
-<meta property="og:description" content="Twelve days for two: Paris, Athens and Santorini.">
+<title>Paris, Rome, Athens and Santorini, March 2027</title>
+<meta property="og:title" content="Paris, Rome, Athens and Santorini, March 2027">
+<meta property="og:description" content="Twelve days for two: Paris, Rome, Athens and Santorini.">
 <meta property="og:image" content="https://loawb.github.io/march-adventure/2027/img/gr-oia.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -138,8 +138,8 @@ details.hotel .open{color:var(--gold)}
   <div class="slides" id="slides"></div>
   <div class="hero-in">
     <div class="eyebrow">March 2027 · For the two of us</div>
-    <h1>Paris, Athens, Santorini</h1>
-    <p>Twelve days, three places, nothing else. Flat beds over the ocean, Paris first, Athens in the middle, and four nights on the cliff in Santorini.</p>
+    <h1>Paris, Rome, Athens, Santorini</h1>
+    <p>Twelve days, four places. Flat beds over the ocean, Paris first, then Rome and Athens, and three nights on the cliff in Santorini.</p>
     <div class="cue">Scroll</div>
   </div>
 </header>
@@ -147,14 +147,14 @@ details.hotel .open{color:var(--gold)}
 <main class="wrap">
   <section class="lead">
     <div class="eyebrow">The shape of it</div>
-    <h2>Just the three places we want</h2>
-    <p>We fly nonstop from Phoenix to Paris in beds that lie flat. Three nights in Paris, two in Athens under the Acropolis, four on the cliff in Santorini with our own hot tub facing the sunset, and one last Paris night on the way home. Five star hotels and a private driver every time we move. Nothing to carry, nothing to figure out.</p>
+    <h2>Four cities, one easy loop</h2>
+    <p>We fly nonstop from Phoenix to Paris in beds that lie flat. Two nights in Paris, two in Rome by the Spanish Steps, two in Athens under the Acropolis, three on the cliff in Santorini with our own hot tub facing the sunset, and one last Paris night on the way home. Five star hotels and a private driver every time we move. Nothing to carry, nothing to figure out.</p>
     <div class="stops" id="stops"></div>
   </section>
 
   <section class="sleep" id="hotels">
     <div class="eyebrow">Where we sleep</div>
-    <h2>Three hotels, all five star</h2>
+    <h2>Four hotels, all five star</h2>
     <p>Tap a hotel to see our rooms.</p>
     <div class="hotels" id="hotelList"></div>
   </section>
@@ -167,24 +167,28 @@ details.hotel .open{color:var(--gold)}
     <h2>Pack a sweater and something nice for dinner</h2>
     <p>March is spring: about 55 in Paris and 60 and sunny in Greece, with almost nobody else there. The sea is still cold, so this one is about views, food, sunsets and a hot tub on the cliff.</p>
   </section>
-  <footer class="foot"><details><summary>Photo credits</summary><ul id="credits"></ul><p style="margin-top:10px">Hotel and suite photographs are the hotels' own, from Le Pavillon de la Reine, Hotel Grande Bretagne and Art Maisons Oia Castle.</p></details></footer>
+  <footer class="foot"><details><summary>Photo credits</summary><ul id="credits"></ul><p style="margin-top:10px">Hotel and suite photographs are the hotels' own, from Le Pavillon de la Reine, Hotel d'Inghilterra, Hotel Grande Bretagne and Art Maisons Oia Castle.</p></details></footer>
 </main>
 
 <script>
 const $=(s,r=document)=>r.querySelector(s);
-const HERO=['gr-oia','eu-paris','gr-night','gr-bluedome','gr-sunset'];
-const STOPS=[['paris','Paris','3 nights','eu-paris'],['athens','Athens','2 nights','gr-acropolis'],['santorini','Santorini','4 nights','gr-bluedome'],['paris2','Paris','1 night','x-sacre']];
+const HERO=['gr-oia','eu-paris','it-trevi','gr-night','gr-bluedome','gr-sunset'];
+const STOPS=[['paris','Paris','2 nights','eu-paris'],['rome','Rome','2 nights','eu-rome'],['athens','Athens','2 nights','gr-acropolis'],['santorini','Santorini','3 nights','gr-bluedome'],['paris2','Paris','1 night','x-sacre']];
 // hotel: id, city, nights, name, where, suite, cover, blurb, photos[[key,caption]], features[]
 const HOTELS=[
- {id:'h-paris',city:'Paris',nights:'3 nights, then 1 more',name:'Le Pavillon de la Reine',where:'Place des Vosges, Le Marais',suite:'Junior Suite',cover:'h-pj-1',
+ {id:'h-paris',city:'Paris',nights:'2 nights, then 1 more',name:'Le Pavillon de la Reine',where:'Place des Vosges, Le Marais',suite:'Junior Suite',cover:'h-pj-1',
   blurb:'A 17th century mansion hidden behind a courtyard on the prettiest square in Paris. It is ours at the start of the trip and again for the last night.',
   photos:[['h-pj-1','A junior suite'],['h-pj-2','Up under the roof'],['h-pj-3','Under the old beams'],['h-pd-4','Place des Vosges from above']],
   feats:['A bedroom with its own sitting area','High ceilings or old wooden beams, the way the Marais does it','A spa downstairs','Le Marais, its shops and its bistros right outside the gate']},
+ {id:'h-rome',city:'Rome',nights:'2 nights',name:"Hotel d'Inghilterra",where:'Via Bocca di Leone, by the Spanish Steps',suite:'Deluxe Room',cover:'h-di-1',
+  blurb:'An old Roman palazzo on a quiet lane, a hotel since 1845. The Spanish Steps and the best shopping street in Rome are two minutes from the front door.',
+  photos:[['h-di-1','A deluxe room'],['h-di-2','The roof terrace at sunset'],['h-di-3','Another of the deluxe rooms'],['h-di-4','The hotel on its lane'],['h-di-5','The restaurant downstairs']],
+  feats:['A big room with a king bed, done in rich Roman colors','A cocktail bar on the roof, looking over the rooftops and domes','Via Condotti and the Spanish Steps two minutes away','The Trevi Fountain is a ten minute walk']},
  {id:'h-athens',city:'Athens',nights:'2 nights',name:'Hotel Grande Bretagne',where:'Syntagma Square, facing the Acropolis',suite:'Deluxe Acropolis Room',cover:'h-gb-1',
   blurb:'The most famous hotel in Greece, open since 1874. Our room has a balcony that looks straight at the Acropolis.',
   photos:[['h-gb-2','The Acropolis from the hotel'],['h-gb-1','Dinner on the roof'],['h-gb-3','A bedroom in the hotel\'s classic style'],['h-gb-4','The lobby']],
   feats:['A king bed and our own balcony','The Acropolis right outside','Dinner on the roof garden with the Parthenon lit up in front of us','The old town a five minute walk away']},
- {id:'h-santorini',city:'Santorini',nights:'4 nights',name:'Oia Castle Luxury Suites',where:'On the old castle in Oia, facing the sunset',suite:'Volcano Junior Suite',cover:'h-oj-1',
+ {id:'h-santorini',city:'Santorini',nights:'3 nights',name:'Oia Castle Luxury Suites',where:'On the old castle in Oia, facing the sunset',suite:'Volcano Junior Suite',cover:'h-oj-1',
   blurb:'Cut into the cliff at the tip of Oia, on the spot where everyone on the island comes to watch the sun go down. We watch it from our own hot tub.',
   photos:[['h-oj-1','Our hot tub and terrace'],['h-oj-2','Inside the suite'],['h-oj-3','The cave bedroom'],['h-oj-4','The sitting room'],['h-oc-4','Oia from the hotel']],
   feats:['Our own heated hot tub outside, facing the sunset','A window by the bed that looks out over the sea','A cave bedroom, white and quiet','Sparkling wine waiting when we arrive','Greek breakfast every morning']}
@@ -196,44 +200,46 @@ const CH=[
   [1,'Tue','Fly to Paris','A flat bed, nonstop from Phoenix','x-plane',[
    ['Afternoon','We leave Sky Harbor around 4 pm on Air France. Champagne before takeoff, a real dinner, then the seat turns into a bed.'],
    ['Overnight','Sleep over the Atlantic. We wake up to breakfast and land in Paris at 10:30 in the morning.']]]]},
- {id:'paris',name:'Paris',sub:'3 nights',stay:stay('h-paris','Le Pavillon de la Reine, in a junior suite on Place des Vosges.'),days:[
+ {id:'paris',name:'Paris',sub:'2 nights',stay:stay('h-paris','Le Pavillon de la Reine, in a junior suite on Place des Vosges.'),days:[
   [2,'Wed','Paris','A walk, a bistro, the tower sparkling','eu-paris',[
    ['Afternoon','A driver from the airport to our suite. Drop the bags and wander Le Marais: crepes, coffee, little shops, no plan.','x-cafe','A terrace and nowhere to be'],
    ['Evening','Dinner at a proper bistro, then down to the river. The Eiffel Tower sparkles for five minutes at the top of every hour after dark.','x-seine','The Seine at dusk']]],
-  [3,'Thu','Paris','The Louvre, the shops, dinner on the river','eu-louvre',[
+  [3,'Thu','Paris','The Louvre, the shops, the top of the tower','eu-louvre',[
    ['Morning','Sleep in, breakfast in the courtyard. Then the Louvre with a guide who takes us straight to the good parts.','eu-louvre','The Louvre'],
    ['Afternoon','Shopping. Rue Saint-Honore and the big department stores under their glass domes, with a stop for pastries.','h-pd-4','Our square, Place des Vosges'],
-   ['Evening','A dinner cruise on the Seine, the whole city lit up and sliding past the window.','eu-paris','The Eiffel Tower from the river']]],
-  [4,'Fri','Paris','Montmartre and champagne at the top of the tower','x-sacre',[
-   ['Morning','Up the hill to Montmartre: painters in the square, the white church, all of Paris below.','x-sacre','Sacre-Coeur, Montmartre'],
-   ['Afternoon','A spa afternoon at the hotel, or more shops. Our call on the day.','h-pj-2','Back at the hotel'],
-   ['Evening','The Eiffel Tower at sunset with a glass of champagne at the top, then a late dinner.','x-seine','Paris at night']]]]},
+   ['Evening','The Eiffel Tower at sunset with a glass of champagne at the top, then dinner on a boat on the Seine with the whole city lit up.','eu-paris','The Eiffel Tower from the river']]]]},
+ {id:'rome',name:'Rome',sub:'2 nights',stay:stay('h-rome','Hotel d\'Inghilterra, in a deluxe room two minutes from the Spanish Steps.'),days:[
+  [4,'Fri','Paris to Rome','Montmartre in the morning, the Trevi Fountain after dark','it-trevi',[
+   ['Morning','Up the hill to Montmartre before we go: painters in the square, the white church, all of Paris below.','x-sacre','Sacre-Coeur, Montmartre'],
+   ['Afternoon','A two hour flight to Rome, sitting up front, and a driver into the city. Our hotel is on a quiet lane just below the Spanish Steps.','it-spanish','The Spanish Steps'],
+   ['Evening','An easy walk to the Trevi Fountain to throw a coin in, then pasta in a side street. Carbonara was invented here.','it-trevi','The Trevi Fountain']]],
+  [5,'Sat','Rome','The Sistine Chapel, the Pantheon, dinner in Trastevere','it-stpeters',[
+   ['Morning','The Vatican before the doors open to everyone else: the Sistine Chapel while it is still quiet, then St. Peter\'s.','it-stpeters','St. Peter\'s from the river'],
+   ['Afternoon','The Pantheon, almost 2,000 years old and still standing with a hole in its roof, then Piazza Navona and the best gelato we can find.','it-pantheon','The Pantheon'],
+   ['Evening','A drink on the roof of our hotel as the sun goes down, then across the river to Trastevere for dinner: ivy, cobblestones, tables in the street.','it-trastevere','Santa Maria in Trastevere']]]]},
  {id:'athens',name:'Athens',sub:'2 nights',stay:stay('h-athens','Hotel Grande Bretagne, in a room with a balcony facing the Acropolis.'),days:[
-  [5,'Sat','Paris to Athens','Dinner under the Acropolis','gr-night',[
-   ['Day','A late morning flight, three hours, sitting up front. A driver takes us to the hotel, and the Acropolis is right there from our balcony.','h-gb-2','The view from the hotel'],
+  [6,'Sun','Rome to Athens','The Colosseum in the morning, the Acropolis by night','eu-rome',[
+   ['Morning','The Colosseum and the Roman Forum with our own guide, so we skip the line and hear the stories.','it-forum','The Colosseum from the Forum'],
+   ['Afternoon','A two hour flight to Athens, sitting up front. A driver takes us to the hotel, and the Acropolis is right there from our balcony.','h-gb-2','The view from the hotel'],
    ['Evening','Dinner on the roof of our hotel with the Parthenon glowing in front of us.','h-gb-1','Our table on the roof']]],
-  [6,'Sun','Athens','The Acropolis, then eating our way through town','gr-parthenon',[
+  [7,'Mon','Athens','The Acropolis, then eating our way through town','gr-parthenon',[
    ['Morning','The Acropolis right at opening with our own guide, while it is still quiet. An hour or two, then we are done with old stones.','gr-caryatids','The Caryatids, holding up the porch for 2,400 years'],
    ['Midday','A food walk with a local through the markets: souvlaki, honey doughnuts, a glass of wine on a roof.','gr-monast','Monastiraki, with the Acropolis above'],
    ['Afternoon','A slow wander through Plaka, the old town at the foot of the hill, all steps, shops and tavernas.','gr-plaka','Taverna steps in Plaka'],
    ['Evening','A driver takes us down the coast for sunset over the sea at Cape Sounion, then dinner by the water.','gr-sounion','Sunset at Cape Sounion']]]]},
- {id:'santorini',name:'Santorini',sub:'4 nights',stay:stay('h-santorini','Oia Castle Luxury Suites, in a Volcano Junior Suite with our own hot tub facing the sunset.'),days:[
-  [7,'Mon','Fly to Santorini','On the cliff by lunch','gr-caldera',[
+ {id:'santorini',name:'Santorini',sub:'3 nights',stay:stay('h-santorini','Oia Castle Luxury Suites, in a Volcano Junior Suite with our own hot tub facing the sunset.'),days:[
+  [8,'Tue','Fly to Santorini','On the cliff by lunch','gr-caldera',[
    ['Morning','A 55 minute flight to the island and a driver to Oia.'],
    ['Afternoon','We check in and do nothing at all. The hot tub is warm and the view is the whole caldera.','h-oj-1','Our hot tub'],
-   ['Evening','First sunset from our own terrace, with the sparkling wine they leave for us.','h-oc-2','A terrace at the hotel'],
+   ['Evening','First sunset from our own terrace, with the sparkling wine they leave for us, then dinner in Oia, a two minute walk from our door.','gr-oia2','Oia in the evening'],
    ['Note','March is the quiet season here. Some places are still closed, and the ones that are open have room for us.']]],
-  [8,'Tue','Santorini','A slow morning, then wine on the cliffs','gr-wine',[
-   ['Morning','Breakfast on the terrace and the hot tub for as long as we like.','h-oj-2','Inside our suite'],
-   ['Afternoon','A driver takes us to three wineries on the cliffs to taste the island whites.','gr-wine','Santorini vines grow low, in baskets, out of the wind'],
-   ['Evening','Dinner in Oia, a two minute walk from our door.','gr-oia2','Oia in the evening']]],
   [9,'Wed','Santorini','The walk along the rim, and a birthday','gr-bluedome',[
-   ['Morning','The cliff path along the rim from Oia, as far as we feel like going. Every turn looks like a postcard.','gr-bougain','Along the rim'],
+   ['Morning','Breakfast on the terrace, then the cliff path along the rim from Oia, as far as we feel like going. Every turn looks like a postcard.','gr-bougain','Along the rim'],
    ['Afternoon','A couples massage, then back in our hot tub.','h-oj-3','Our cave bedroom'],
    ['Evening','Birthday dinner on the edge of the caldera as the sun goes down.','gr-sunset','Sunset in Oia']],'bday'],
-  [10,'Thu','Oia','Blue domes with nobody in the way','gr-oia',[
+  [10,'Thu','Oia','Blue domes, wine on the cliffs, one last sunset','gr-oia',[
    ['Morning','The blue domes are a short walk from our door. A photographer meets us for an hour, and in March there is nobody else in the frame.','gr-oia','The blue domes of Oia'],
-   ['Afternoon','Fira for shopping along the cliff, or one more lazy afternoon on our terrace.','gr-terrace','A terrace over the caldera'],
+   ['Afternoon','A driver takes us to the wineries on the cliffs to taste the island whites.','gr-wine','Santorini vines grow low, in baskets, out of the wind'],
    ['Evening','If the sea is calm, a catamaran around the caldera at sunset with dinner on board. If not, sunset from our terrace on the old castle.','gr-boat','Sailing the caldera']]]]},
  {id:'paris2',name:'Paris again',sub:'1 night',stay:stay('h-paris','Le Pavillon de la Reine again, on Place des Vosges.'),days:[
   [11,'Fri','Back to Paris','Two short flights, one last dinner','eu-paris',[
