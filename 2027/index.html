@@ -12,7 +12,7 @@
 /* Layout idea: photo hero, a points wallet, two trip cards, then one live trip panel whose numbers react to every control. Single dark theme by choice. */
 :root{
   --bg:#0b0d12; --panel:#12151d; --ink:#f4f1ec; --muted:#a9adb8; --line:rgba(255,255,255,.12);
-  --eu:#f4c06a; --db:#ff8a5b; --sa:#7fd6a0; --mv:#4fd6e0; --accent:var(--eu);
+  --eu:#f4c06a; --db:#ff8a5b; --sa:#7fd6a0; --mv:#4fd6e0; --tc:#ff9a76; --accent:var(--eu);
   --display:"Gloock","Didot",Georgia,serif; --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:dark;
 }
@@ -53,8 +53,8 @@ a{color:var(--accent)}
 .intro{padding-block:64px 26px;display:grid;gap:12px;max-width:720px}
 .intro h2{font-size:clamp(2rem,6vw,3.2rem)}
 .intro p{color:var(--muted)}
-.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.card{position:relative;border:2px solid transparent;padding:0;border-radius:22px;overflow:hidden;aspect-ratio:4/3;background:#111;text-align:left;isolation:isolate;transition:border-color .3s,transform .3s}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{position:relative;border:2px solid transparent;padding:0;border-radius:22px;overflow:hidden;aspect-ratio:3/4;background:#111;text-align:left;isolation:isolate;transition:border-color .3s,transform .3s}
 .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .card:hover img{transform:scale(1.07)}
 .card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,.05) 60%);z-index:1}
@@ -170,7 +170,7 @@ ol.steps li::marker{color:var(--accent);font-weight:800}
   <div class="hero-in">
     <div class="eyebrow">March 2027 · Two lie-flat seats · Paid with points</div>
     <h1>How about <em id="heroWord">Europe?</em></h1>
-    <p class="sub">Two trips, ten nights each, business class both ways. Tap one and build it your way.</p>
+    <p class="sub">Three trips for two, flown up front. Tap one and build it your way.</p>
   </div>
 </header>
 
@@ -184,7 +184,7 @@ ol.steps li::marker{color:var(--accent);font-weight:800}
 
   <section class="intro">
     <h2>Pick your trip</h2>
-    <p>Every option fits inside the 450,000 points. The numbers under each trip change as you switch hotel level and tick extras.</p>
+    <p>Europe and the Maldives fit inside the 450,000 points with plenty left over. Turks and Caicos is the closest, and it uses nearly all of them. The numbers under each trip change as you switch hotel level and tick extras.</p>
   </section>
   <div class="cards" id="cards"></div>
   <button class="fate" id="fate" type="button">Can't decide? Let fate pick</button>
@@ -198,6 +198,7 @@ ol.steps li::marker{color:var(--accent);font-weight:800}
 
   <footer class="foot">
     <p><b>Read this before booking.</b> Point prices are the published starting rates as of December 16, 2026. I have not checked live seat availability for two on any date. Award seats for two in March are limited, so find the seats first and only then move points. Transfers cannot be undone.</p>
+    <p>Turks and Caicos is different: there is no cheap points price for it, so its flights are real fares I read on December 16, 2026 for leaving March 16 and coming home March 25. Those fares move every day, and March is spring break.</p>
     <p>Cash figures are my estimates for two people in March and will move with dates and exchange rates. "Leftover points" assumes Capital One miles erase travel charges at 1 cent each, which is how Venture cards work.</p>
     <details><summary>Photo credits</summary><ul id="credits"></ul></details>
   </footer>
@@ -238,6 +239,38 @@ const TRIPS=[
  steps:['Open a free Flying Blue account at airfrance.us. One account can book both seats.','Search Phoenix to Paris, one way, 2 passengers, Business, paying with Miles. Use the month view and look for 45,000 mile days. The Phoenix flight runs about three days a week in winter, so check which days.','Search the way home separately: Rome to Phoenix. It should price the same and connect in Paris.','Only when both directions show for two, transfer points: all 100,000 Amex first, then Capital One for the rest. Both arrive right away.','Book and pay the taxes, about $600 per person round trip.','Sale seats cannot be changed, so lock the dates before you book. If sale days are gone, the normal 60,000 price still fits your points.'],
  best:'Variety. Four very different places and the easiest flights.',wx:'Paris 55°F, Alps snowy, Italy 60°F'},
 
+{id:'turks',c:'var(--tc)',name:'Turks and Caicos',sub:'Eight nights on Grace Bay',vibe:'The close one. Powder sand, glowing turquoise water, boat days, no jet lag',
+ hero:'tc-gracebay',card:'tc-chalk',nights:8,door:'10 days door to door',
+ blurb:'The easy one. No jet lag, about nine hours of flying, and you are on one of the best beaches in the world by mid afternoon. Eight nights in one place on Grace Bay with boat days, a Jeep day and a lot of nothing. It is also the priciest per night, and the flights use almost every point you have.',
+ flight:'JetBlue Mint out',flat:'Flat bed overnight to New York, recliners after',fees:0,position:0,
+ air:{cash:4958,amexPts:86500,amexCovers:886,note:'There is no points bargain to this island in March, so this is real fares paid with points: 86,500 Amex become JetBlue points for the two seats from New York to the island, and all 350,000 Capital One miles erase the other tickets at 1 cent each. That leaves {short} of flights to pay in cash and nothing left over for hotels.'},
+ flightNote:'Out: JetBlue Mint leaves Phoenix at 11:59 pm, a private suite with a door and a flat bed, and lands in New York at 7:35 am. Then a 10:30 am flight in a wide first class recliner lands on the island at 2:06 pm. Home: American first class through Charlotte, 1:21 pm to 7:55 pm the same day, recliners. I found no flat bed on the island leg with any airline.',
+ tierNote:{nice:'A beachfront suite on Grace Bay at a four star resort.',luxe:'The top Grace Bay names, ocean front.'},
+ route:[['Phoenix to New York, flat bed overnight'],['New York to the island, 3.5 h'],['Grace Bay, Providenciales',8],['Home through Charlotte, same day']],
+ hotels:{nice:5250,luxe:13500},moves:500,movesLabel:'Airport taxis and a Jeep for three days',ex:950,food:{nice:2000,luxe:3000},
+ addons:[
+  {id:'boat',t:'Your own boat for half a day',d:'Captain, snorkel gear, empty cays and sandbars, just you two',cash:1500},
+  {id:'whale',t:'Humpback whale day',d:'Full day boat to the edge of the banks. Whales pass January to April, best before mid March, never guaranteed.',cash:800},
+  {id:'kite',t:'Kiteboarding lesson for two',d:'Long Bay is waist deep for a mile, one of the easiest places on earth to learn',cash:780},
+  {id:'horse',t:'Ride horses into the ocean',d:'Along Long Bay beach and out into the shallows',cash:300},
+  {id:'sunset',t:'Private sunset cruise',d:'Two hours, a bottle of something, the whole boat to yourselves',cash:1100},
+  {id:'south',t:'Two extra nights on South Caicos',d:'A 25 minute island hopper to a quiet fishing island with a new luxury resort and empty beaches',cash:2800,nights:2},
+  {id:'nyc',t:'Flat bed home, with a night in New York',d:'Fly to New York, dinner in the city, then the morning Mint flight home in a flat bed',cash:2000,nights:1}],
+ days:[
+  ['Day 1','','Leave at midnight','Flat bed from Phoenix to New York',['Night','Board JetBlue Mint at 11:59 pm. Door closed, seat flat, asleep before Texas.'],['Tip','It is only a 4.5 hour flight. Eat dinner at home and skip the meal so you get the most sleep.']],
+  ['Day 2','','On the beach by 3:30','New York to Providenciales',['Morning','Land at JFK at 7:35 am, same terminal, breakfast, then the 10:30 am flight south.'],['Afternoon','Land at 2:06 pm. The taxi to Grace Bay takes 15 minutes. Bags down, feet in the water.'],['Evening','Dinner on the sand, early night.']],
+  ['Day 3','','Grace Bay','Three miles of sand and nothing to do',['Day','Walk the beach, float, repeat. The water is waist deep and calm inside the reef.'],['Afternoon','Snorkel the Bight Reef straight off the beach. Turtles are regulars.'],['Evening','Dinner under the palms at Coco Bistro. Book it weeks ahead.'],['Tip','Thursday night is the island fish fry: local food, music, rum punch.']],
+  ['Day 4','','Out on the boat','Reef, iguanas and a sandbar',['Morning','Half day cruise: snorkel the barrier reef, walk Iguana Island, swim at Half Moon Bay.'],['Afternoon','Fresh conch salad made in front of you. If you ticked your own boat, this is that day and you set the route.']],
+  ['Day 5','','Jeep day','Chalk Sound, Sapodilla Bay and a conch shack',['Morning','Drive to Chalk Sound, a lagoon so bright it looks lit from below, dotted with tiny islands.'],['Afternoon','Sapodilla Bay and Taylor Bay: ankle deep, warm, almost empty. Lunch at a conch shack with your feet in the sand.'],['Tip','They drive on the left here. The island is 30 minutes end to end.']],
+  ['Day 6','','Long Bay','Horses in the water, kites in the air',['Morning','Ride horses along the beach and into the shallows if you ticked it.'],['Afternoon','Kiteboarding lesson if you ticked it. If not, watch the kites with a drink.']],
+  ['Day 7','','Whale day, or the mangroves','Your call',['Day','If you ticked it, a full day boat to the deep water off West Caicos looking for humpbacks, with snorkel stops on the wall.'],['Otherwise','Clear kayaks through the mangrove channels: baby sharks, rays and turtles under the boat.']],
+  ['Day 8','','Do nothing','Properly',['Day','Spa, pool, a book, the beach bar. Paddleboards and little sailboats are free at many resorts.'],['Evening','Sunset drinks at the beach bar.']],
+  ['Day 9','','Birthday','Last full day',['Afternoon','Private sunset cruise if you ticked it.'],['Evening','Birthday dinner on the beach, lobster if it is on the menu.'],'bday'],
+  ['Day 10','','Home by dinner','Providenciales to Charlotte to Phoenix',['Morning','One more swim and a slow breakfast.'],['Afternoon','1:21 pm flight, first class through Charlotte, home at 7:55 pm. No jet lag to sleep off.']]],
+ gal:[['tc-gracebay', 'Grace Bay'], ['tc-loungers', 'Your spot on the beach'], ['tc-chalk', 'Chalk Sound'], ['tc-surf', 'The water really is this color'], ['tc-palm', 'Turtle Cove'], ['tc-ray', 'Spotted eagle ray on the reef'], ['tc-iguana', 'A local on Iguana Island'], ['tc-wing', 'Providenciales from the window'], ['tc-sunset', 'Sunset on Grace Bay']],
+ steps:['Pick the dates first. March is spring break, so these fares swing by hundreds of dollars from day to day. Check a few.','On jetblue.com search Phoenix to New York JFK, one way, 2 travelers. Pick the 11:59 pm flight and the Mint fare, and pay with the Capital One card. On March 16 it was $822 a seat.','For the next morning, search New York JFK to Providenciales and switch the price view to Points. The 10:30 am flight in BlueFirst was 34,600 points a seat plus $15.60.','Only once you see those seats, move 86,500 Amex points to JetBlue. They convert 250 to 200 and arrive right away. Then book.','JetBlue sells the two flights as one trip only in coach as far as I could see, so these are two tickets. The gap is 2 hours 55 minutes in the same terminal. If the first flight runs very late, the second ticket is not protected.','On aa.com book Providenciales to Phoenix through Charlotte in first class and pay with the Capital One card. On March 25 it was about $1,200 a seat.','When the charges post, open the Capital One app and cover the travel purchases with miles at 1 cent each. You have 90 days.','Bring passports. No visa needed, and they use US dollars.'],
+ best:'Easy and close. No jet lag, one hotel, the best beach of the three. The fewest hours in the air.',wx:'82°F, sunny and breezy, water 79°F'},
+
 {id:'maldives',c:'var(--mv)',name:'Maldives',sub:'Two islands, ten nights over the water',vibe:'Overwater villa, seaplanes, whale sharks, water the color of a swimming pool',
  hero:'mv-villas',card:'mv-aerial',nights:10,door:'14 days door to door',
  blurb:'The do-nothing trip, done properly. Five nights on a far atoll you reach by seaplane, where whale sharks live all year, then five nights in a villa on stilts over the lagoon. March is the best weather month there is.',
@@ -274,13 +307,18 @@ let S={trip:'europe',tier:'nice',promo:true,add:{}};
 
 function calc(t,s=S){
   const on=t.addons.filter(a=>s.add[t.id+':'+a.id]);
-  const seat=(t.seat.promo&&s.promo)?t.seat.promo:t.seat.std;
-  const pts=seat*4+on.reduce((n,a)=>n+(a.pts||0),0);
-  const amex=Math.min(WALLET.amex,pts), cap=pts-amex, left=WALLET.amex+WALLET.cap-pts;
   const hotels=t.hotels[s.tier], food=t.food[s.tier], extras=on.reduce((n,a)=>n+a.cash,0);
-  const credit=Math.min(left*0.01,hotels+t.moves);
-  const total=t.fees+t.position+hotels+t.moves+t.ex+food+extras-credit;
-  return {seat,pts,amex,cap,left,hotels,food,extras,credit,total,nights:t.nights+on.reduce((n,a)=>n+(a.nights||0),0),on};
+  let seat=0,pts,amex,cap,fees=t.fees;
+  if(t.air){ // no award chart: Amex buys what JetBlue points can, Capital One miles erase the rest at 1 cent
+    amex=t.air.amexPts; const rest=t.air.cash-t.air.amexCovers; cap=Math.min(WALLET.cap,Math.round(rest*100)); pts=amex+cap; fees=rest-cap/100;
+  } else {
+    seat=(t.seat.promo&&s.promo)?t.seat.promo:t.seat.std;
+    pts=seat*4+on.reduce((n,a)=>n+(a.pts||0),0); amex=Math.min(WALLET.amex,pts); cap=pts-amex;
+  }
+  const left=WALLET.amex+WALLET.cap-pts;
+  const credit=Math.min((WALLET.cap-cap)*0.01,hotels+t.moves);
+  const total=fees+t.position+hotels+t.moves+t.ex+food+extras-credit;
+  return {seat,pts,amex,cap,left,fees,hotels,food,extras,credit,total,nights:t.nights+on.reduce((n,a)=>n+(a.nights||0),0),on};
 }
 const img=(key,alt)=>`<img src="img/${key}.jpg" alt="${alt||''}" loading="lazy" onerror="this.closest('figure')?this.closest('figure').remove():this.style.visibility='hidden'">`;
 
@@ -297,7 +335,7 @@ function renderTrip(){
   <div class="t-head"><div class="eyebrow">${t.sub}</div><h2>${t.name}</h2><p>${t.blurb}</p></div>
   <div class="stats">
     <div class="stat"><b class="num">${c.nights} nights</b><span>${c.nights===t.nights?t.door:'with the extension'}</span></div>
-    <div class="stat"><b>${t.flight}</b><span>Lie-flat both ways</span></div>
+    <div class="stat"><b>${t.flight}</b><span>${t.flat||'Lie-flat both ways'}</span></div>
     <div class="stat"><b class="num">${c.pts.toLocaleString('en-US')}</b><span>points for two, round trip</span></div>
     <div class="stat"><b class="num">${fmt(c.total)}</b><span>cash for two, everything else</span></div>
   </div>
@@ -305,8 +343,8 @@ function renderTrip(){
   <div class="controls">
     <div class="box"><h4>Hotel level</h4>
       <div class="seg" role="group" aria-label="Hotel level"><button type="button" data-tier="nice" aria-pressed="${S.tier==='nice'}">Nice</button><button type="button" data-tier="luxe" aria-pressed="${S.tier==='luxe'}">Full luxury</button></div>
-      <p style="color:var(--muted);font-size:.88rem">${S.tier==='nice'?'Well located four star hotels with character.':'Five star all the way: the famous names and the best rooms.'}</p>
-      ${t.seat.promo?`<h4 style="margin-top:6px">Flight price</h4><div class="seg" role="group" aria-label="Flight price"><button type="button" data-promo="1" aria-pressed="${S.promo}">Sale, 45k a seat</button><button type="button" data-promo="0" aria-pressed="${!S.promo}">Normal, 60k</button></div><p style="color:var(--muted);font-size:.88rem">The sale ends December 31 and needs sale seats on your dates.</p>`:''}
+      <p style="color:var(--muted);font-size:.88rem">${t.tierNote?t.tierNote[S.tier]:S.tier==='nice'?'Well located four star hotels with character.':'Five star all the way: the famous names and the best rooms.'}</p>
+      ${t.seat&&t.seat.promo?`<h4 style="margin-top:6px">Flight price</h4><div class="seg" role="group" aria-label="Flight price"><button type="button" data-promo="1" aria-pressed="${S.promo}">Sale, 45k a seat</button><button type="button" data-promo="0" aria-pressed="${!S.promo}">Normal, 60k</button></div><p style="color:var(--muted);font-size:.88rem">The sale ends December 31 and needs sale seats on your dates.</p>`:''}
       <p style="font-size:.92rem">${t.flightNote}</p>
     </div>
     <div class="box"><h4>Add the fun stuff</h4>
@@ -316,18 +354,18 @@ function renderTrip(){
   <div class="box"><h4>Your points</h4>
     <div class="bar" role="img" aria-label="${k(c.amex)} Amex and ${k(c.cap)} Capital One used, ${k(c.left)} left"><i class="amex" style="width:${c.amex/W*100}%"></i><i class="cap" style="width:${c.cap/W*100}%"></i><i class="left" style="width:${c.left/W*100}%"></i></div>
     <div class="legend num"><span><i style="background:#8fb8ff"></i>Amex used ${c.amex.toLocaleString('en-US')}</span><span><i style="background:var(--accent)"></i>Capital One used ${c.cap.toLocaleString('en-US')}</span><span><i style="background:#2b3140"></i>Left over ${c.left.toLocaleString('en-US')}</span></div>
-    <p style="font-size:.92rem;color:var(--muted)">Four seats at ${c.seat.toLocaleString('en-US')} each. The leftover Capital One miles wipe ${fmt(c.credit)} of hotel and train charges off the card.</p>
+    <p style="font-size:.92rem;color:var(--muted)">${t.air?t.air.note.replace('{short}',fmt(c.fees)):`Four seats at ${c.seat.toLocaleString('en-US')} each. The leftover Capital One miles wipe ${fmt(c.credit)} of hotel and train charges off the card.`}</p>
   </div>
   <div class="box"><h4>What it costs, for two</h4><table>
-    <tr><td>Business class flights</td><td class="pts">${c.pts.toLocaleString('en-US')} pts</td></tr>
-    <tr><td>Taxes and fees on those tickets</td><td>${fmt(t.fees)}</td></tr>
+    <tr><td>${t.air?'Flights up front, both ways':'Business class flights'}</td><td class="pts">${c.pts.toLocaleString('en-US')} pts</td></tr>
+    <tr><td>${t.air?'Flight cost the points do not reach':'Taxes and fees on those tickets'}</td><td>${fmt(c.fees)}</td></tr>
     ${t.position?`<tr><td>Phoenix to the departure city and back</td><td>${fmt(t.position)}</td></tr>`:''}
     <tr><td>Hotels, ${t.nights} nights${S.tier==='luxe'?', full luxury':''}</td><td>${fmt(c.hotels)}</td></tr>
     <tr><td>${t.movesLabel}</td><td>${fmt(t.moves)}</td></tr>
     <tr><td>Planned excursions and the birthday dinner</td><td>${fmt(t.ex)}</td></tr>
     <tr><td>Food and getting around</td><td>${fmt(c.food)}</td></tr>
     ${c.on.map(a=>`<tr><td>${a.t}</td><td>${fmt(a.cash)}</td></tr>`).join('')}
-    <tr><td>Leftover points applied</td><td class="minus">-${fmt(c.credit)}</td></tr>
+    ${c.credit>0?`<tr><td>Leftover points applied</td><td class="minus">-${fmt(c.credit)}</td></tr>`:''}
     <tr class="tot"><td>Cash out of pocket</td><td>${fmt(c.total)}</td></tr></table>
   </div>
   <div><h3 class="sec">Day by day</h3><div class="days">${t.days.map((d,i)=>{const rows=d.slice(4).filter(x=>Array.isArray(x));const b=d.includes('bday');return `<details class="day"${i===1?' open':''}><summary><span class="d-n">${d[0]}${d[1]?' · '+d[1]:''}</span><span class="d-t"><b>${d[2]}${b?'<span class="bday">Birthday</span>':''}</b><span>${d[3]}</span></span><span class="chev">›</span></summary><div class="d-body">${rows.map(r=>r[0]==='Tip'?`<div class="tip">${r[1]}</div>`:`<div class="row"><em>${r[0]}</em><span>${r[1]}</span></div>`).join('')}</div></details>`}).join('')}</div></div>
@@ -356,7 +394,7 @@ document.addEventListener('change',e=>{const a=e.target.dataset&&e.target.datase
 document.addEventListener('keydown',e=>{if(e.target.id==='gal'&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();e.target.scrollBy({left:(e.key==='ArrowRight'?1:-1)*300,behavior:'smooth'})}});
 addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(BY[id]&&id!==S.trip)select(id)});
 
-function confetti(){const cv=$('#confetti'),x=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;const cols=['#f4c06a','#4fd6e0','#7fd6a0','#8fb8ff','#f4f1ec'];const P=[...Array(140)].map(()=>({x:innerWidth/2,y:innerHeight*.6,vx:(Math.random()-.5)*16,vy:-Math.random()*17-4,s:4+Math.random()*6,c:cols[Math.floor(Math.random()*5)],r:Math.random()*6}));let f=0;(function go(){x.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore()});if(++f<170)requestAnimationFrame(go);else x.clearRect(0,0,cv.width,cv.height)})()}
+function confetti(){const cv=$('#confetti'),x=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;const cols=['#f4c06a','#4fd6e0','#ff9a76','#8fb8ff','#f4f1ec'];const P=[...Array(140)].map(()=>({x:innerWidth/2,y:innerHeight*.6,vx:(Math.random()-.5)*16,vy:-Math.random()*17-4,s:4+Math.random()*6,c:cols[Math.floor(Math.random()*5)],r:Math.random()*6}));let f=0;(function go(){x.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore()});if(++f<170)requestAnimationFrame(go);else x.clearRect(0,0,cv.width,cv.height)})()}
 
 function start(d){
   if(d&&d.trip&&BY[d.trip])S=Object.assign(S,d);
