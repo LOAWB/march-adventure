@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Greece, March 2027</title>
-<meta property="og:title" content="Greece, March 2027">
-<meta property="og:description" content="Twelve days for two: Paris, Athens, Nafplio and Santorini.">
+<title>Rome and Greece, March 2027</title>
+<meta property="og:title" content="Rome and Greece, March 2027">
+<meta property="og:description" content="Twelve days for two: Rome, Athens, Nafplio, Santorini and Paris.">
 <meta property="og:image" content="https://loawb.github.io/march-adventure/2027/img/gr-oia.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,7 +31,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .slides img.on{opacity:1;transform:scale(1)}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.28),rgba(0,0,0,0) 30%,rgba(11,13,18,.5) 62%,var(--bg) 99%)}
 .hero-in{position:relative;z-index:2;display:grid;gap:14px;justify-items:center;max-width:640px}
-.hero h1{font-size:clamp(4.4rem,22vw,9.5rem);letter-spacing:-.01em}
+.hero h1{font-size:clamp(3.1rem,14.5vw,8rem);letter-spacing:-.01em}
 .hero p{font-size:clamp(1.05rem,3.4vw,1.3rem);color:#ece8e0;max-width:30ch}
 .cue{margin-top:10px;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);animation:bob 2.2s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(6px)}}
@@ -87,6 +87,31 @@ details[open] .open .o2{display:inline}
 .mo .when{padding-inline:4px}
 .note{border-left:2px solid var(--gold);padding-left:12px;margin-inline:4px;color:var(--muted);font-size:.92rem}
 
+.sleep{padding:34px 0 8px;display:grid;gap:12px}
+.sleep h2{font-size:clamp(2rem,7vw,3rem)}
+.sleep>p{color:#d9d5cd}
+.hotels{display:grid;gap:14px;margin-top:6px}
+details.hotel{border-radius:22px;overflow:hidden;background:var(--panel);border:1px solid var(--line);scroll-margin-top:8px}
+details.hotel[open]{border-color:rgba(241,197,122,.6)}
+details.hotel summary{aspect-ratio:4/3;max-height:70svh}
+details.hotel .pill{color:var(--ink)}
+details.hotel .s-in .where{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:800}
+details.hotel .open{color:var(--gold)}
+.hbody{padding:16px 14px 20px;display:grid;gap:16px}
+.hbody .suite{display:grid;gap:4px;padding-inline:4px}
+.hbody .suite span{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:800}
+.hbody .suite b{font-family:var(--display);font-weight:400;font-size:1.7rem;line-height:1.1}
+.hbody p{color:#e4e0d8;padding-inline:4px}
+.reel{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-14px;padding:0 14px 6px;scrollbar-width:none}
+.reel::-webkit-scrollbar{display:none}
+.reel figure{flex:0 0 86%;scroll-snap-align:center;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:3/2;background:#151922}
+.reel figure img{width:100%;height:100%;object-fit:cover}
+.reel figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 9px;background:linear-gradient(to top,rgba(0,0,0,.8),transparent);font-size:.8rem;color:#eee;font-weight:600}
+.feats{list-style:none;margin:0;padding:0 4px;display:grid;gap:8px}
+.feats li{padding-left:20px;position:relative;color:#e4e0d8;font-size:.96rem}
+.feats li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.chap .stay a{color:var(--gold);font-weight:700}
+
 .end{margin:60px 0 26px;text-align:center;display:grid;gap:12px;justify-items:center}
 .end h2{font-size:clamp(2.2rem,9vw,3.6rem)}
 .end p{color:#d9d5cd;max-width:44ch}
@@ -97,6 +122,9 @@ details[open] .open .o2{display:inline}
 
 @media (min-width:700px){
   summary{aspect-ratio:16/10}
+  details.hotel summary{aspect-ratio:16/9}
+  .reel figure{flex-basis:46%}
+  .hbody{padding:22px}
   .body{padding:22px;grid-template-columns:1fr 1fr;align-items:start}
   .body .note,.body .mo.wide{grid-column:1/-1}
   .stop{flex-basis:150px}
@@ -110,8 +138,8 @@ details[open] .open .o2{display:inline}
   <div class="slides" id="slides"></div>
   <div class="hero-in">
     <div class="eyebrow">March 2027 · For the two of us</div>
-    <h1>Greece</h1>
-    <p>Twelve days. Flat beds over the ocean, Paris on both ends, Athens, a harbor town, and a cliff in Santorini.</p>
+    <h1>Rome &amp; Greece</h1>
+    <p>Twelve days. Flat beds over the ocean, two nights in Rome, Athens, a harbor town, a cliff in Santorini, and Paris on the way home.</p>
     <div class="cue">Scroll</div>
   </div>
 </header>
@@ -120,8 +148,15 @@ details[open] .open .o2{display:inline}
   <section class="lead">
     <div class="eyebrow">The shape of it</div>
     <h2>Five stops, five star all the way</h2>
-    <p>We fly nonstop from Phoenix to Paris in beds that lie flat, then take it slow: a night in Paris, three in Athens under the Acropolis, two in a little harbor town, three on the cliff in Santorini, and one last Paris night on the way home. Private drivers between places. Nothing to carry, nothing to figure out.</p>
+    <p>We fly from Phoenix in beds that lie flat and wake up in Europe. Two nights in Rome at the top of the Spanish Steps, two in Athens under the Acropolis, two in a little harbor town, three on the cliff in Santorini, and one last night in Paris on the way home. A suite in every city. Private drivers between places. Nothing to carry, nothing to figure out.</p>
     <div class="stops" id="stops"></div>
+  </section>
+
+  <section class="sleep" id="hotels">
+    <div class="eyebrow">Where we sleep</div>
+    <h2>Five hotels, a suite in every one</h2>
+    <p>Tap a hotel to see our rooms.</p>
+    <div class="hotels" id="hotelList"></div>
   </section>
 
   <div class="bar"><h2>Day by day</h2><button class="all" id="all" type="button">Open every day</button></div>
@@ -130,38 +165,64 @@ details[open] .open .o2{display:inline}
   <section class="end">
     <div class="eyebrow">That's the trip</div>
     <h2>Pack a sweater and something nice for dinner</h2>
-    <p>March in Greece is spring: about 60 degrees and sunny, wildflowers everywhere, and almost nobody else there. The sea is still too cold to swim, so this one is about views, food, old stones and sunsets.</p>
+    <p>March in Rome and Greece is spring: about 60 degrees and sunny, wildflowers everywhere, and almost nobody else there. The sea is still too cold to swim, so this one is about views, food, old stones and sunsets.</p>
   </section>
-  <footer class="foot"><details><summary>Photo credits</summary><ul id="credits"></ul></details></footer>
+  <footer class="foot"><details><summary>Photo credits</summary><ul id="credits"></ul><p style="margin-top:10px">Hotel and suite photographs are the hotels' own, from Hassler Roma, Hotel Grande Bretagne, Amphitryon Hotel, Art Maisons Oia Castle and Le Pavillon de la Reine.</p></details></footer>
 </main>
 
 <script>
 const $=(s,r=document)=>r.querySelector(s);
-const HERO=['gr-oia','gr-night','gr-bluedome','gr-sunset'];
-const STOPS=[['paris','Paris','1 night','eu-paris'],['athens','Athens','3 nights','gr-acropolis'],['nafplio','Nafplio','2 nights','gr-bourtzi'],['santorini','Santorini','3 nights','gr-bluedome'],['paris2','Paris','1 night','x-sacre']];
+const HERO=['gr-oia','it-trevi','gr-night','h-oc-1','gr-sunset'];
+const STOPS=[['rome','Rome','2 nights','eu-rome'],['athens','Athens','2 nights','gr-acropolis'],['nafplio','Nafplio','2 nights','gr-bourtzi'],['santorini','Santorini','3 nights','gr-bluedome'],['paris2','Paris','1 night','eu-paris']];
+// hotel: id, city, nights, name, where, suite, cover, blurb, photos[[key,caption]], features[]
+const HOTELS=[
+ {id:'h-rome',city:'Rome',nights:'2 nights',name:'Hassler Roma',where:'At the top of the Spanish Steps',suite:'Classic Suite',cover:'h-ha-1',
+  blurb:'The grand old hotel of Rome, sitting right at the top of the Spanish Steps. Step out the front door and the whole city is at our feet.',
+  photos:[['h-ha-1','Our living room'],['h-ha-2','The bedroom'],['h-ha-3','The view from the top of the hotel'],['h-ha-4','The front door']],
+  feats:['A living room with polished wood walls, and the bedroom through its own doorway','Two bathrooms, so nobody waits','Imàgo, the restaurant on the roof, with all of Rome below it','The Trevi Fountain is a ten minute walk']},
+ {id:'h-athens',city:'Athens',nights:'2 nights',name:'Hotel Grande Bretagne',where:'Syntagma Square, facing the Acropolis',suite:'Grand Acropolis Suite',cover:'h-gb-1',
+  blurb:'The most famous hotel in Greece, open since 1874. Our suite is on a high floor and looks straight at the Acropolis.',
+  photos:[['h-gb-2','The Acropolis from the hotel'],['h-gb-1','Dinner on the roof'],['h-gb-3','A bedroom in the hotel\'s classic style'],['h-gb-4','The lobby']],
+  feats:['A bedroom and a separate sitting room, about 540 square feet','The Acropolis and the Parliament outside the windows','Our own butler, day and night','Dinner on the roof garden with the Parthenon lit up in front of us']},
+ {id:'h-nafplio',city:'Nafplio',nights:'2 nights',name:'Amphitryon Hotel',where:'On the water in the old town',suite:'Luxury Suite Sea View',cover:'h-am-1',
+  blurb:'A small hotel on the edge of the old town where every room faces the bay. There are only two suites, and we have one.',
+  photos:[['h-am-1','Our suite'],['h-am-2','The terrace, and the castle out in the bay'],['h-am-3','The bath'],['h-am-4','The hotel from the water']],
+  feats:['About 500 square feet with a big private deck over the sea','The little castle in the bay, right in front of us','A marble bath with a whirlpool tub and a steam shower','Two minutes on foot to the marble lanes and the gelato']},
+ {id:'h-santorini',city:'Santorini',nights:'3 nights',name:'Oia Castle Luxury Suites',where:'On the old castle in Oia, facing the sunset',suite:'Eros Cave Pool Suite',cover:'h-oc-1',
+  blurb:'Cut into the cliff at the tip of Oia, on the spot where everyone on the island comes to watch the sun go down. We watch it from our own pool.',
+  photos:[['h-oc-1','Our own heated pool'],['h-oc-2','The terrace'],['h-oc-3','The cave bedroom'],['h-oc-5','Inside the suite'],['h-oc-4','Oia from the terrace']],
+  feats:['Our own heated cave pool, indoors and out, the largest one in the hotel','A private terrace facing the sunset and the caldera','A cave bedroom, white and quiet','Sparkling wine waiting when we arrive','Greek breakfast every morning']},
+ {id:'h-paris',city:'Paris',nights:'1 night',name:'Le Pavillon de la Reine',where:'Place des Vosges, Le Marais',suite:'Suite',cover:'h-pd-1',
+  blurb:'A 17th century mansion hidden behind a courtyard on the prettiest square in Paris. One last night, done properly.',
+  photos:[['h-pd-1','A suite bedroom'],['h-pd-2','The sitting room'],['h-pd-3','Under the old beams'],['h-pd-4','Place des Vosges from above']],
+  feats:['A bedroom and a separate sitting room','High ceilings or old wooden beams, the way the Marais does it','A spa downstairs','Le Marais and its bistros right outside the gate']}
+];
+const stay=(id,t)=>`<b>Where we stay:</b> <a href="#${id}" data-hotel="${id}">${t}</a>`;
 // chapter: [id, name, nights, where you stay]; day: [n, weekday, title, line, cover, moments[], flags]; moment: [when, text, photo, caption] or ['Note', text]
 const CH=[
- {id:'fly',name:'Up and away',sub:'Phoenix to Paris',stay:'',days:[
-  [1,'Tue','Fly to Paris','A flat bed, nonstop from Phoenix','x-plane',[
+ {id:'fly',name:'Up and away',sub:'Phoenix to Rome',stay:'',days:[
+  [1,'Tue','Fly to Europe','A flat bed, nonstop from Phoenix','x-plane',[
    ['Afternoon','We leave Sky Harbor around 4 pm on Air France. Champagne before takeoff, a real dinner, then the seat turns into a bed.'],
-   ['Overnight','Sleep over the Atlantic. We wake up to breakfast and land in Paris at 10:30 in the morning.']]]]},
- {id:'paris',name:'Paris',sub:'1 night',stay:'<b>Where we stay:</b> a five star hotel in the middle of the city, close enough to walk everywhere.',days:[
-  [2,'Wed','One night in Paris','A walk, a bistro, the tower sparkling','eu-paris',[
-   ['Afternoon','Drop the bags and wander Le Marais. Crepes, coffee, no plan.','x-cafe','A terrace and nowhere to be'],
-   ['Evening','Dinner at a proper bistro, then down to the river. The Eiffel Tower sparkles for five minutes at the top of every hour after dark.','x-seine','The Seine at dusk']]]]},
- {id:'athens',name:'Athens',sub:'3 nights',stay:'<b>Where we stay:</b> five star, with the Acropolis outside the window and a rooftop to watch it light up at night.',days:[
-  [3,'Thu','Paris to Athens','Dinner under the Acropolis','gr-night',[
-   ['Day','A late morning flight, three hours, sitting up front. We are in Athens by late afternoon and a driver takes us to the hotel.'],
-   ['Evening','A walk through Plaka, the old town at the foot of the hill, all steps and tavernas. Dinner on a rooftop with the Parthenon glowing above us.','gr-plaka','Taverna steps in Plaka']]],
-  [4,'Fri','The Acropolis','Up early, before anyone else','gr-parthenon',[
+   ['Overnight','Sleep over the Atlantic. We wake up to breakfast and land in Paris at 10:30 in the morning, just long enough for a coffee before the short flight to Rome.']]]]},
+ {id:'rome',name:'Rome',sub:'2 nights',stay:stay('h-rome','Hassler Roma, in a Classic Suite at the top of the Spanish Steps.'),days:[
+  [2,'Wed','Rome by evening','The Spanish Steps, then the Trevi Fountain after dark','it-trevi',[
+   ['Afternoon','A two hour flight from Paris and a driver into the city. We are in our suite by late afternoon, and the Spanish Steps start right outside the front door.','it-spanish','The Spanish Steps, with our hotel at the top'],
+   ['Evening','An easy walk to the Trevi Fountain to throw a coin in, then pasta in a side street. Carbonara was invented here.','it-trevi','The Trevi Fountain']]],
+  [3,'Thu','Rome','The Colosseum, the Pantheon, dinner in Trastevere','eu-rome',[
+   ['Morning','The Colosseum and the Roman Forum with our own guide, so we skip the line and hear the stories.','it-forum','The Colosseum from the Forum'],
+   ['Afternoon','The Pantheon, almost 2,000 years old and still standing with a hole in its roof, then Piazza Navona and the best gelato we can find.','it-pantheon','The Pantheon'],
+   ['Evening','Across the river to Trastevere for dinner: ivy, cobblestones, tables in the street.','it-trastevere','Santa Maria in Trastevere']]],
+  [4,'Fri','Rome to Athens','St. Peter\'s in the morning, the Acropolis by night','gr-night',[
+   ['Morning','The Vatican before the doors open to everyone else: the Sistine Chapel while it is still quiet, then St. Peter\'s.','it-stpeters','St. Peter\'s from the river'],
+   ['Afternoon','A two hour flight to Athens, sitting up front. A driver takes us to the hotel.'],
+   ['Evening','Dinner on the roof of our hotel with the Parthenon glowing right in front of us.','h-gb-1','Our table on the roof']]]]},
+ {id:'athens',name:'Athens',sub:'2 nights',stay:stay('h-athens','Hotel Grande Bretagne, in a Grand Acropolis Suite.'),days:[
+  [5,'Sat','The Acropolis','Up early, before anyone else','gr-parthenon',[
    ['Morning','The Acropolis right at opening with our own guide, while it is still quiet. Then the museum at the bottom of the hill.','gr-caryatids','The Caryatids, holding up the porch for 2,400 years'],
    ['Midday','A food walk with a local through the markets: souvlaki, honey doughnuts, a glass of wine on a roof.','gr-monast','Monastiraki, with the Acropolis above'],
-   ['Evening','A driver takes us down the coast to Cape Sounion. The Temple of Poseidon sits on a cliff over the sea, and we are there for sunset.','gr-sounion','Temple of Poseidon, Cape Sounion']]],
-  [5,'Sat','Delphi','The center of the ancient world','gr-delphi',[
-   ['Day','A private driver into the mountains. The Greeks believed this was the middle of the earth, and when you see where it sits on the side of Mount Parnassus you understand why.','gr-delphi2','The theater at Delphi'],
-   ['Afternoon','Lunch in Arachova, a stone village in the mountains, on the way back.','gr-arachova','Arachova'],
-   ['Note','It is a long day in the car. If we would rather sleep in and stay in Athens, we just do that.']]]]},
- {id:'nafplio',name:'Nafplio',sub:'2 nights',stay:'<b>Where we stay:</b> the nicest small hotel in the old town, looking out over the bay and its little castle.',days:[
+   ['Afternoon','A slow wander through Plaka, the old town at the foot of the hill, all steps and tavernas.','gr-plaka','Taverna steps in Plaka'],
+   ['Evening','A driver takes us down the coast to Cape Sounion. The Temple of Poseidon sits on a cliff over the sea, and we are there for sunset.','gr-sounion','Temple of Poseidon, Cape Sounion']]]]},
+ {id:'nafplio',name:'Nafplio',sub:'2 nights',stay:stay('h-nafplio','Amphitryon Hotel, in a Luxury Suite over the bay.'),days:[
   [6,'Sun','The road to Nafplio','A canal, a lost kingdom, then the harbor','gr-corinth',[
    ['Day','Our driver heads south. First stop is the bridge over the Corinth Canal, cut straight down through the rock.'],
    ['Afternoon','Mycenae, the hilltop palace of Agamemnon. We walk in through the Lion Gate, 3,300 years old.','gr-mycenae','The Lion Gate at Mycenae'],
@@ -169,24 +230,24 @@ const CH=[
   [7,'Mon','Nafplio','The slow day','gr-nafplio',[
    ['Morning','Epidaurus, a 2,300 year old theater where a whisper on the stage carries to the top row. We will test it.','gr-epidaurus','The theater at Epidaurus'],
    ['Afternoon','Up to the fortress above the town for the view, or just the walk along the sea. Wine country is half an hour away if we feel like it.','gr-palamidi','Nafplio from the fortress'],
-   ['Evening','Gelato on the square. This town is known for it.']]]]},
- {id:'santorini',name:'Santorini',sub:'3 nights',stay:'<b>Where we stay:</b> a suite cut into the cliff with our own terrace and private plunge pool, looking straight into the caldera.',days:[
+   ['Evening','Gelato on the square, then a drink on our own terrace with the castle lit up in the bay.','h-am-2','Our terrace']]]]},
+ {id:'santorini',name:'Santorini',sub:'3 nights',stay:stay('h-santorini','Oia Castle Luxury Suites, in the Eros Cave Pool Suite with our own heated pool.'),days:[
   [8,'Tue','Fly to Santorini','On the cliff by sunset','gr-caldera',[
    ['Day','A driver back to Athens airport and a 55 minute flight to the island.'],
-   ['Evening','We check in on the rim of the caldera and do nothing at all. First sunset from our own terrace.','gr-terrace','A terrace over the caldera'],
+   ['Evening','We check in at the tip of Oia and do nothing at all. First sunset from our own pool.','h-oc-1','Our pool'],
    ['Note','March is the quiet season here. Some places are still closed, and the ones that are open have room for us.']]],
   [9,'Wed','Santorini','The walk along the rim, and a birthday','gr-bluedome',[
-   ['Morning','The cliff path from Fira toward Oia, as far as we feel like going. Every turn looks like a postcard.','gr-bougain','Along the rim at Imerovigli'],
+   ['Morning','The cliff path along the rim from Oia toward Fira, as far as we feel like going. Every turn looks like a postcard.','gr-bougain','Along the rim at Imerovigli'],
    ['Afternoon','A driver takes us to three wineries on the cliffs to taste the island whites.','gr-wine','Santorini vines grow low, in baskets, out of the wind'],
    ['Evening','Birthday dinner on the edge of the caldera as the sun goes down.','gr-sunset','Sunset in Oia']],'bday'],
   [10,'Thu','Oia','Blue domes with nobody in the way','gr-oia',[
-   ['Morning','Oia before lunch, with a photographer for an hour at the blue domes. In March there is nobody else in the frame.','gr-oia2','Oia'],
+   ['Morning','The blue domes are a short walk from our door. A photographer meets us for an hour, and in March there is nobody else in the frame.','gr-oia2','Oia'],
    ['Afternoon','Akrotiri, a town buried by the volcano 3,600 years ago, and the Red Beach beside it.','gr-redbeach','The Red Beach'],
-   ['Evening','If the sea is calm, a catamaran around the caldera at sunset with dinner on board. If not, sunset from the old castle in Oia.','gr-boat','Sailing the caldera']]]]},
- {id:'paris2',name:'Paris again',sub:'1 night',stay:'<b>Where we stay:</b> five star again, one more night in the city.',days:[
-  [11,'Fri','Back to Paris','Two short flights, one last dinner','x-sacre',[
+   ['Evening','If the sea is calm, a catamaran around the caldera at sunset with dinner on board. If not, sunset from our terrace on the old castle.','gr-boat','Sailing the caldera']]]]},
+ {id:'paris2',name:'Paris',sub:'1 night',stay:stay('h-paris','Le Pavillon de la Reine, in a suite on Place des Vosges.'),days:[
+  [11,'Fri','One night in Paris','Two short flights, then the city of light','eu-paris',[
    ['Day','A morning flight to Athens and an afternoon flight on to Paris. We land around 7:30 in the evening.'],
-   ['Evening','One last dinner in Paris.','eu-louvre','The Louvre after dark']]],
+   ['Evening','A late dinner at a proper bistro in Le Marais, then down to the river. The Eiffel Tower sparkles for five minutes at the top of every hour after dark.','x-seine','The Seine at night']]],
   [12,'Sat','Home','Paris to Phoenix, nonstop','x-phx',[
    ['Day','A 10:40 flight, in a flat bed again. We land in Phoenix just before 2 pm the same day, with the whole afternoon to nap.']]]]}
 ];
@@ -195,12 +256,14 @@ function render(){
   $('#slides').innerHTML=HERO.map((k,i)=>`<img src="img/${k}.jpg" alt="" class="${i?'':'on'}" onerror="this.remove()">`).join('');
   let si=0;setInterval(()=>{const im=[...document.querySelectorAll('#slides img')];if(im.length<2)return;im[si%im.length].classList.remove('on');si++;im[si%im.length].classList.add('on')},5200);
   $('#stops').innerHTML=STOPS.map(s=>`<button class="stop" type="button" data-go="${s[0]}">${pic(s[3],'')}<span><i>${s[2]}</i><b>${s[1]}</b></span></button>`).join('');
+  $('#hotelList').innerHTML=HOTELS.map(h=>`<details class="hotel" id="${h.id}"><summary>${pic(h.cover,h.name)}<div class="s-top"><span class="pill">${h.city} · ${h.nights}</span></div><div class="s-in"><span class="where">${h.where}</span><h4>${h.name}</h4><p>${h.suite}</p><span class="open"><span class="o1">See our suite</span><span class="o2">Close</span></span></div></summary><div class="hbody"><div class="suite"><span>Our room</span><b>${h.suite}</b></div><p>${h.blurb}</p><div class="reel">${h.photos.map(x=>`<figure>${pic(x[0],x[1])}<figcaption>${x[1]}</figcaption></figure>`).join('')}</div><ul class="feats">${h.feats.map(f=>`<li>${f}</li>`).join('')}</ul></div></details>`).join('');
   $('#trip').innerHTML=CH.map(c=>`<section class="chap" id="${c.id}"><div class="eyebrow">${c.sub}</div><h3>${c.name}</h3>${c.stay?`<p class="stay">${c.stay}</p>`:''}</section><div class="days">${c.days.map(d=>{
     const ms=d[5];
     return `<details class="day" id="day${d[0]}"><summary>${pic(d[4],d[2],d[0]>2)}<div class="s-top"><span class="pill">Day ${d[0]} · ${d[1]}</span>${d[6]==='bday'?'<span class="pill bd">Birthday</span>':''}</div><div class="s-in"><h4>${d[2]}</h4><p>${d[3]}</p><span class="open"><span class="o1">Open the day</span><span class="o2">Close</span></span></div></summary><div class="body">${ms.map(m=>m[0]==='Note'?`<div class="note">${m[1]}</div>`:`<div class="mo${m[2]?'':' wide'}">${m[2]?`<figure>${pic(m[2],m[3])}<figcaption>${m[3]||''}</figcaption></figure>`:''}<div class="when">${m[0]}</div><p>${m[1]}</p></div>`).join('')}</div></details>`}).join('')}</div>`).join('');
   fetch('credits.json').then(r=>r.json()).then(c=>{$('#credits').innerHTML=c.map(x=>`<li><a href="${x.page}">${x.title}</a>, ${x.license}, via Wikimedia Commons</li>`).join('')}).catch(()=>{});
 }
 document.addEventListener('click',e=>{
+  const hl=e.target.closest('[data-hotel]');if(hl){e.preventDefault();const el=document.getElementById(hl.dataset.hotel);if(el){el.open=true;el.scrollIntoView({behavior:'smooth',block:'start'})}return}
   const g=e.target.closest('[data-go]');if(g){const el=document.getElementById(g.dataset.go);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});return}
   if(e.target.closest('#all')){const ds=[...document.querySelectorAll('details.day')];const open=ds.some(d=>!d.open);ds.forEach(d=>d.open=open);$('#all').textContent=open?'Close every day':'Open every day'}
 });

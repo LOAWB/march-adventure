@@ -103,7 +103,7 @@
  },
  {
   "key": "x-sacre",
-  "title": "Paris - Basilique du Sacré-Cœur de Montmartre - 2025-09-30 23-31-57 001.jpg",
+  "title": "Paris - Basilique du Sacr\u00e9-C\u0153ur de Montmartre - 2025-09-30 23-31-57 001.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Paris_-_Basilique_du_Sacr%C3%A9-C%C5%93ur_de_Montmartre_-_2025-09-30_23-31-57_001.jpg",
   "license": "CC BY-SA 4.0"
  },
@@ -151,7 +151,7 @@
  },
  {
   "key": "gr-palamidi",
-  "title": "Ναύπλιο, Ελλάδα, Nafplio, view from Pirgos Palamidi - panoramio.jpg",
+  "title": "\u039d\u03b1\u03cd\u03c0\u03bb\u03b9\u03bf, \u0395\u03bb\u03bb\u03ac\u03b4\u03b1, Nafplio, view from Pirgos Palamidi - panoramio.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:%CE%9D%CE%B1%CF%8D%CF%80%CE%BB%CE%B9%CE%BF,_%CE%95%CE%BB%CE%BB%CE%AC%CE%B4%CE%B1,_Nafplio,_view_from_Pirgos_Palamidi_-_panoramio.jpg",
   "license": "CC BY 3.0"
  },
@@ -196,5 +196,41 @@
   "title": "Old vines at Domaine Sigalas in Santorini, Greece.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Old_vines_at_Domaine_Sigalas_in_Santorini,_Greece.jpg",
   "license": "CC BY-SA 4.0"
+ },
+ {
+  "key": "it-trevi",
+  "title": "Trevi Fountain HD.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Trevi_Fountain_HD.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "key": "it-pantheon",
+  "title": "Rome Pantheon Piazza della Rotonda.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Rome_Pantheon_Piazza_della_Rotonda.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "key": "it-stpeters",
+  "title": "PonteSantAngeloRom.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:PonteSantAngeloRom.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "key": "it-trastevere",
+  "title": "Basilica-Santa-Maria-in-Trastevere-Rome-May-2009.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Basilica-Santa-Maria-in-Trastevere-Rome-May-2009.jpg",
+  "license": "CC BY 4.0"
+ },
+ {
+  "key": "it-forum",
+  "title": "Colosseum of Rome and Roman forum.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Colosseum_of_Rome_and_Roman_forum.jpg",
+  "license": "CC0"
+ },
+ {
+  "key": "it-spanish",
+  "title": "Spanish Steps 2014.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Spanish_Steps_2014.jpg",
+  "license": "CC0"
  }
 ]
