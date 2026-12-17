@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lie-flat trip picker</title>
-<meta name="claude:search" content="An interactive trip planner comparing two ten night trips for two flown in lie-flat business class on credit card points: Europe or the Maldives. Pick a trip, switch hotel level, tick add-ons and watch the points and cash totals update, with a day by day plan and booking steps. Dark photo-led travel page, itinerary chooser, vacation planner.">
+<meta name="claude:search" content="An interactive trip planner comparing two ten night trips for two flown in lie-flat business class on credit card points: Europe or Greece. Pick a trip, switch hotel level, tick add-ons and watch the points and cash totals update, with a day by day plan and booking steps. Dark photo-led travel page, itinerary chooser, vacation planner.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700;800&display=swap">
@@ -12,7 +12,7 @@
 /* Layout idea: photo hero, a points wallet, two trip cards, then one live trip panel whose numbers react to every control. Single dark theme by choice. */
 :root{
   --bg:#0b0d12; --panel:#12151d; --ink:#f4f1ec; --muted:#a9adb8; --line:rgba(255,255,255,.12);
-  --eu:#f4c06a; --db:#ff8a5b; --sa:#7fd6a0; --mv:#4fd6e0; --tc:#ff9a76; --accent:var(--eu);
+  --eu:#f4c06a; --db:#ff8a5b; --sa:#7fd6a0; --mv:#4fd6e0; --tc:#ff9a76; --gr:#4fd6e0; --accent:var(--eu);
   --display:"Gloock","Didot",Georgia,serif; --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:dark;
 }
@@ -170,7 +170,7 @@ ol.steps li::marker{color:var(--accent);font-weight:800}
   <div class="hero-in">
     <div class="eyebrow">March 2027 · Two lie-flat seats · Paid with points</div>
     <h1>How about <em id="heroWord">Europe?</em></h1>
-    <p class="sub">Three trips for two, flown up front. Tap one and build it your way.</p>
+    <p class="sub">Two trips for two, flown up front. Tap one and build it your way.</p>
   </div>
 </header>
 
@@ -180,11 +180,11 @@ ol.steps li::marker{color:var(--accent);font-weight:800}
     <div class="tile"><b class="num">100,000</b><span>Amex points</span></div>
     <div class="tile total"><b class="num">450,000</b><span>to spend on flights</span></div>
   </section>
-  <div class="alert"><b>Time sensitive:</b> Air France has business class from Phoenix to Paris on sale for 45,000 miles each way, down from 60,000. It has to be booked by December 31, 2026 for travel through May 31, 2027. That sale is why Europe costs the fewest points below. <a href="plan/">See the full Europe travel plan: flights, trains and transfers.</a></div>
+  <div class="alert"><b>Time sensitive:</b> Air France has business class from Phoenix to Paris on sale for 45,000 miles each way, down from 60,000. It has to be booked by December 31, 2026 for travel through May 31, 2027. Both trips below use that flight, so both cost the same points. <a href="plan/">See the full Europe travel plan: flights, trains and transfers.</a></div>
 
   <section class="intro">
     <h2>Pick your trip</h2>
-    <p>Europe and the Maldives fit inside the 450,000 points with plenty left over. Turks and Caicos is the closest, and it uses nearly all of them. The numbers under each trip change as you switch hotel level and tick extras.</p>
+    <p>Both trips fly the same nonstop from Phoenix to Paris and fit inside the 450,000 points with plenty left over. Europe goes by train through France, Switzerland and Italy. Greece adds a short flight to Athens and the islands. The numbers under each trip change as you switch hotel level and tick extras.</p>
   </section>
   <div class="cards" id="cards"></div>
   <button class="fate" id="fate" type="button">Can't decide? Let fate pick</button>
@@ -198,7 +198,7 @@ ol.steps li::marker{color:var(--accent);font-weight:800}
 
   <footer class="foot">
     <p><b>Read this before booking.</b> Point prices are the published starting rates as of December 16, 2026. I have not checked live seat availability for two on any date. Award seats for two in March are limited, so find the seats first and only then move points. Transfers cannot be undone.</p>
-    <p>Turks and Caicos is different: there is no cheap points price for it, so its flights are real fares I read on December 16, 2026 for leaving March 16 and coming home March 25. Those fares move every day, and March is spring break.</p>
+    <p>For Greece, the Paris to Athens and Athens to Santorini fares are real ones I read on December 16, 2026 for mid to late March. They move every day.</p>
     <p>Cash figures are my estimates for two people in March and will move with dates and exchange rates. "Leftover points" assumes Capital One miles erase travel charges at 1 cent each, which is how Venture cards work.</p>
     <details><summary>Photo credits</summary><ul id="credits"></ul></details>
   </footer>
@@ -239,68 +239,36 @@ const TRIPS=[
  steps:['Open a free Flying Blue account at airfrance.us. One account can book both seats.','Search Phoenix to Paris, one way, 2 passengers, Business, paying with Miles. Use the month view and look for 45,000 mile days. The Phoenix flight runs about three days a week in winter, so check which days.','Search the way home separately: Rome to Phoenix. It should price the same and connect in Paris.','Only when both directions show for two, transfer points: all 100,000 Amex first, then Capital One for the rest. Both arrive right away.','Book and pay the taxes, about $600 per person round trip.','Sale seats cannot be changed, so lock the dates before you book. If sale days are gone, the normal 60,000 price still fits your points.'],
  best:'Variety. Four very different places and the easiest flights.',wx:'Paris 55°F, Alps snowy, Italy 60°F'},
 
-{id:'turks',c:'var(--tc)',name:'Turks and Caicos',sub:'Eight nights on Grace Bay',vibe:'The close one. Powder sand, glowing turquoise water, boat days, no jet lag',
- hero:'tc-gracebay',card:'tc-chalk',nights:8,door:'10 days door to door',
- blurb:'The easy one. No jet lag, about nine hours of flying, and you are on one of the best beaches in the world by mid afternoon. Eight nights in one place on Grace Bay with boat days, a Jeep day and a lot of nothing. It is also the priciest per night, and the flights use almost every point you have.',
- flight:'JetBlue Mint out',flat:'Flat bed overnight to New York, recliners after',fees:0,position:0,
- air:{cash:4958,amexPts:86500,amexCovers:886,note:'There is no points bargain to this island in March, so this is real fares paid with points: 86,500 Amex become JetBlue points for the two seats from New York to the island, and all 350,000 Capital One miles erase the other tickets at 1 cent each. That leaves {short} of flights to pay in cash and nothing left over for hotels.'},
- flightNote:'Out: JetBlue Mint leaves Phoenix at 11:59 pm, a private suite with a door and a flat bed, and lands in New York at 7:35 am. Then a 10:30 am flight in a wide first class recliner lands on the island at 2:06 pm. Home: American first class through Charlotte, 1:21 pm to 7:55 pm the same day, recliners. I found no flat bed on the island leg with any airline.',
- tierNote:{nice:'A beachfront suite on Grace Bay at a four star resort.',luxe:'The top Grace Bay names, ocean front.'},
- route:[['Phoenix to New York, flat bed overnight'],['New York to the island, 3.5 h'],['Grace Bay, Providenciales',8],['Home through Charlotte, same day']],
- hotels:{nice:5250,luxe:13500},moves:500,movesLabel:'Airport taxis and a Jeep for three days',ex:950,food:{nice:2000,luxe:3000},
+{id:'greece',c:'var(--gr)',name:'Greece',sub:'Athens, the old coast and Santorini, with Paris on both ends',vibe:'The Acropolis, a Venetian harbor town, Santorini sunsets, a night in Paris each way',
+ hero:'gr-oia',card:'gr-bluedome',nights:10,door:'12 days door to door',
+ blurb:'Same nonstop flat bed from Phoenix, a slower trip once you land. A night in Paris, three in Athens under the Acropolis, two in the harbor town of Nafplio, three on the cliff in Santorini, and one more Paris night before the flight home. March is the quiet season: mild, green, almost no crowds, and too cold to swim.',
+ flight:'Air France, nonstop',flat:'Lie-flat Phoenix to Paris both ways',seat:{promo:45000,std:60000},fees:1200,position:0,
+ flightNote:'Phoenix to Paris nonstop in a lie-flat suite, about 10 hours, the same flight as the Europe trip. The nonstop does not line up with a same day Air France flight to Athens in either direction, so this trip sleeps in Paris one night each way and takes a 3 hour 10 minute flight between Paris and Athens. That short flight is a regular business seat, not a bed.',
+ tierNote:{nice:'Four star hotels with a view: the Acropolis in Athens, the sea in Santorini.',luxe:'Five star all the way, with a cliff suite and private plunge pool in Santorini.'},
+ route:[['Paris',1],['Flight to Athens, 3 h 10'],['Athens',3],['Driver, 2 h, by the Corinth Canal and Mycenae'],['Nafplio',2],['Drive back to Athens airport, 55 minute flight'],['Santorini',3],['Flights to Athens and on to Paris'],['Paris',1]],
+ hotels:{nice:2500,luxe:7200},moves:3000,movesLabel:'Paris to Athens and back up front, Santorini flights, drivers and taxis',ex:1300,food:{nice:1800,luxe:2900},
  addons:[
-  {id:'boat',t:'Your own boat for half a day',d:'Captain, snorkel gear, empty cays and sandbars, just you two',cash:1500},
-  {id:'whale',t:'Humpback whale day',d:'Full day boat to the edge of the banks. Whales pass January to April, best before mid March, never guaranteed.',cash:800},
-  {id:'kite',t:'Kiteboarding lesson for two',d:'Long Bay is waist deep for a mile, one of the easiest places on earth to learn',cash:780},
-  {id:'horse',t:'Ride horses into the ocean',d:'Along Long Bay beach and out into the shallows',cash:300},
-  {id:'sunset',t:'Private sunset cruise',d:'Two hours, a bottle of something, the whole boat to yourselves',cash:1100},
-  {id:'south',t:'Two extra nights on South Caicos',d:'A 25 minute island hopper to a quiet fishing island with a new luxury resort and empty beaches',cash:2800,nights:2},
-  {id:'nyc',t:'Flat bed home, with a night in New York',d:'Fly to New York, dinner in the city, then the morning Mint flight home in a flat bed',cash:2000,nights:1}],
+  {id:'cat',t:'Catamaran around the Santorini caldera',d:'Sunset sail past the volcano with dinner on board. In March it runs only when the sea is calm.',cash:380},
+  {id:'sounion',t:'Sunset at the Temple of Poseidon',d:'Private driver down the Athens coast to Cape Sounion, 2,400 year old columns over the sea',cash:260},
+  {id:'wine',t:'Santorini wine afternoon',d:'Private driver to three cliff wineries, tasting the island whites as the sun drops',cash:330},
+  {id:'food',t:'Athens food walk',d:'Four hours of markets, souvlaki, loukoumades and a rooftop glass of wine with a local',cash:190},
+  {id:'photo',t:'Photographer in Oia',d:'One hour at the blue domes with a pro. March means nobody else in the frame.',cash:350}],
  days:[
-  ['Day 1','','Leave at midnight','Flat bed from Phoenix to New York',['Night','Board JetBlue Mint at 11:59 pm. Door closed, seat flat, asleep before Texas.'],['Tip','It is only a 4.5 hour flight. Eat dinner at home and skip the meal so you get the most sleep.']],
-  ['Day 2','','On the beach by 3:30','New York to Providenciales',['Morning','Land at JFK at 7:35 am, same terminal, breakfast, then the 10:30 am flight south.'],['Afternoon','Land at 2:06 pm. The taxi to Grace Bay takes 15 minutes. Bags down, feet in the water.'],['Evening','Dinner on the sand, early night.']],
-  ['Day 3','','Grace Bay','Three miles of sand and nothing to do',['Day','Walk the beach, float, repeat. The water is waist deep and calm inside the reef.'],['Afternoon','Snorkel the Bight Reef straight off the beach. Turtles are regulars.'],['Evening','Dinner under the palms at Coco Bistro. Book it weeks ahead.'],['Tip','Thursday night is the island fish fry: local food, music, rum punch.']],
-  ['Day 4','','Out on the boat','Reef, iguanas and a sandbar',['Morning','Half day cruise: snorkel the barrier reef, walk Iguana Island, swim at Half Moon Bay.'],['Afternoon','Fresh conch salad made in front of you. If you ticked your own boat, this is that day and you set the route.']],
-  ['Day 5','','Jeep day','Chalk Sound, Sapodilla Bay and a conch shack',['Morning','Drive to Chalk Sound, a lagoon so bright it looks lit from below, dotted with tiny islands.'],['Afternoon','Sapodilla Bay and Taylor Bay: ankle deep, warm, almost empty. Lunch at a conch shack with your feet in the sand.'],['Tip','They drive on the left here. The island is 30 minutes end to end.']],
-  ['Day 6','','Long Bay','Horses in the water, kites in the air',['Morning','Ride horses along the beach and into the shallows if you ticked it.'],['Afternoon','Kiteboarding lesson if you ticked it. If not, watch the kites with a drink.']],
-  ['Day 7','','Whale day, or the mangroves','Your call',['Day','If you ticked it, a full day boat to the deep water off West Caicos looking for humpbacks, with snorkel stops on the wall.'],['Otherwise','Clear kayaks through the mangrove channels: baby sharks, rays and turtles under the boat.']],
-  ['Day 8','','Do nothing','Properly',['Day','Spa, pool, a book, the beach bar. Paddleboards and little sailboats are free at many resorts.'],['Evening','Sunset drinks at the beach bar.']],
-  ['Day 9','','Birthday','Last full day',['Afternoon','Private sunset cruise if you ticked it.'],['Evening','Birthday dinner on the beach, lobster if it is on the menu.'],'bday'],
-  ['Day 10','','Home by dinner','Providenciales to Charlotte to Phoenix',['Morning','One more swim and a slow breakfast.'],['Afternoon','1:21 pm flight, first class through Charlotte, home at 7:55 pm. No jet lag to sleep off.']]],
- gal:[['tc-gracebay', 'Grace Bay'], ['tc-loungers', 'Your spot on the beach'], ['tc-chalk', 'Chalk Sound'], ['tc-surf', 'The water really is this color'], ['tc-palm', 'Turtle Cove'], ['tc-ray', 'Spotted eagle ray on the reef'], ['tc-iguana', 'A local on Iguana Island'], ['tc-wing', 'Providenciales from the window'], ['tc-sunset', 'Sunset on Grace Bay']],
- steps:['Pick the dates first. March is spring break, so these fares swing by hundreds of dollars from day to day. Check a few.','On jetblue.com search Phoenix to New York JFK, one way, 2 travelers. Pick the 11:59 pm flight and the Mint fare, and pay with the Capital One card. On March 16 it was $822 a seat.','For the next morning, search New York JFK to Providenciales and switch the price view to Points. The 10:30 am flight in BlueFirst was 34,600 points a seat plus $15.60.','Only once you see those seats, move 86,500 Amex points to JetBlue. They convert 250 to 200 and arrive right away. Then book.','JetBlue sells the two flights as one trip only in coach as far as I could see, so these are two tickets. The gap is 2 hours 55 minutes in the same terminal. If the first flight runs very late, the second ticket is not protected.','On aa.com book Providenciales to Phoenix through Charlotte in first class and pay with the Capital One card. On March 25 it was about $1,200 a seat.','When the charges post, open the Capital One app and cover the travel purchases with miles at 1 cent each. You have 90 days.','Bring passports. No visa needed, and they use US dollars.'],
- best:'Easy and close. No jet lag, one hotel, the best beach of the three. The fewest hours in the air.',wx:'82°F, sunny and breezy, water 79°F'},
-
-{id:'maldives',c:'var(--mv)',name:'Maldives',sub:'Two islands, ten nights over the water',vibe:'Overwater villa, seaplanes, whale sharks, water the color of a swimming pool',
- hero:'mv-villas',card:'mv-aerial',nights:10,door:'14 days door to door',
- blurb:'The do-nothing trip, done properly. Five nights on a far atoll you reach by seaplane, where whale sharks live all year, then five nights in a villa on stilts over the lagoon. March is the best weather month there is.',
- flight:'Qatar Qsuite',seat:{std:85000},fees:1400,position:500,
- flightNote:'Qatar Airways Qsuite: a private suite with a closing door, and the middle pair turns into a double bed. It flies from Los Angeles, Dallas or Seattle to Doha, then a second lie-flat flight to the Maldives. There is a short hop from Phoenix first.',
- route:[['South Ari Atoll',5],['Seaplane back to Male, then speedboat, about 2 h'],['North Male Atoll, overwater villa',5]],
- hotels:{nice:5000,luxe:14000},moves:1700,movesLabel:'Seaplane round trip to the first island, speedboat to the second',ex:800,food:{nice:2400,luxe:4000},
- addons:[
-  {id:'whale',t:'Swim with whale sharks',d:'Private boat with a spotter. South Ari is one of the few places they stay all year.',cash:450},
-  {id:'sand',t:'Private sandbank dinner',d:'Dropped on a strip of sand in the ocean with a chef, at sunset',cash:650},
-  {id:'dive',t:'First scuba dive for two',d:'No license needed. An instructor takes you down on the house reef.',cash:380},
-  {id:'spa',t:'Overwater couples spa',d:'90 minutes with a glass floor over the reef',cash:480},
-  {id:'under',t:'Lunch at an underwater restaurant',d:'Glass walls, 16 feet down, fish going by',cash:600},
-  {id:'doha',t:'Break the trip in Doha, 1 night',d:'Sleep in a real bed on the way out, see the souk and the skyline',cash:350,nights:1}],
- days:[
-  ['Days 1-2','','Fly to the Maldives','Phoenix hop, then two lie-flat flights',['Day','Short flight to Los Angeles or Dallas, about 15 hours in your own suite to Doha, then 4.5 hours down to Male.'],['Tip','Ask for the middle seats facing backward. Those are the ones that join into a double bed.']],
-  ['Day 3','','Seaplane to South Ari','Barefoot from the moment you land',['Morning','Land in Male and walk to the seaplane terminal. Thirty minutes low over the atolls, the best flight of the trip.'],['Afternoon','Shoes off, check in, first swim before lunch.'],['Tip','Seaplanes only fly in daylight. Pick a flight that lands in Male before about 3 pm or you spend a night by the airport.']],
-  ['Day 4','','The house reef','Snorkel straight off the beach',['Day','Mask and fins from the dive shop, then turtles, reef sharks and a thousand fish a few kicks from your villa.'],['Evening','Sunset drinks with your feet in the sand.']],
-  ['Day 5','','Whale shark day','The biggest fish in the sea',['Morning','Boat out along the reef edge with a spotter. If you ticked it, you are in the water next to one.'],['Afternoon','Sleep it off in a hammock.']],
-  ['Day 6','','Sandbank','An island that is only sand',['Day','Boat to a sandbank for a picnic and a swim with nobody else in sight.'],['Evening','Private dinner out there if you ticked it.']],
-  ['Day 7','','Do nothing, or go under','Your call',['Day','First scuba dive if you ticked it. Otherwise paddleboard, kayak, nap, repeat.'],['Evening','Night snorkel or stargazing. There is no light pollution out here.']],
-  ['Day 8','','Move to the overwater villa','Seaplane back, speedboat out',['Day','Fly back to Male and take the resort speedboat to North Male Atoll. By mid afternoon you are on your own deck with a ladder into the lagoon.']],
-  ['Day 9','','Life on stilts','Coffee, jump in, repeat',['Day','Breakfast on the deck, swim off your ladder, spa if you ticked it.'],['Evening','Sunset from the overwater bar.']],
-  ['Day 10','','Birthday','Dolphins, then the big dinner',['Afternoon','Sunset cruise on a wooden dhoni. Spinner dolphins show up most evenings.'],['Evening','Birthday dinner on the beach, or underwater if you ticked it.'],'bday'],
-  ['Day 11','','Out on the water','Jet skis, surf, or a local island',['Day','Jet ski or parasail, a surf lesson, or a visit to a local island for a look at real Maldivian life.']],
-  ['Day 12','','Last full day','Soak it up',['Day','One more snorkel, one more nap, one more sunset.'],['Evening','Farewell dinner over the water.']],
-  ['Days 13-14','','Home','Male to Doha to the US',['Day','Speedboat to the airport, then the Qsuite home. You land the day after you leave.']]],
- gal:[['mv-villas','A walkway out to the water villas'],['mv-atolls','The atolls from the seaplane window'],['mv-seaplane','Your ride to the first island'],['mv-beach','The beach'],['mv-deck','The lagoon from the deck'],['mv-whaleshark','Swimming with a whale shark'],['mv-manta','Manta ray'],['mv-turtle','Turtle on the house reef'],['mv-sandbank','A sandbank in the middle of the ocean'],['mv-sunset','Sunset']],
- steps:['Open a free Qatar Airways Privilege Club account. The points there are called Avios.','On qatarairways.com tick "Book using Avios". Search Los Angeles, Dallas or Seattle to Male (MLE), 2 passengers, Business.','You want the 85,000 price. Busy dates can show 102,000, which still fits your points. If it shows about 170,000 that is the Flexi price, skip that date.','Seats for two at the low price are scarce three months out. Check several dates and all three cities, and search the way home separately.','When both directions show, transfer 100,000 Amex plus 240,000 Capital One to Qatar and book. Fees run about $350 per person each way, and Qatar may add about $100 a flight to choose seats.','Book the two resorts next, and have each one book your seaplane or speedboat. They need your flight numbers.','Buy the Phoenix hop last, with cash or leftover miles, and leave 4 hours or more to connect.'],
- best:'Pure switch-off. The best beach and water on earth, and nothing to plan.',wx:'86°F, dry and sunny, water 84°F'}
+  ['Day 1','Tue','Fly Phoenix to Paris','Lie-flat on Air France, nonstop',['Afternoon','Leave Sky Harbor around 4 pm. Champagne, a real dinner, then a flat bed.'],['Tip','Eat light and sleep right after dinner. You land at 10:30 am Paris time.']],
+  ['Day 2','Wed','One night in Paris','A walk, a bistro, the tower sparkling',['Afternoon','Drop bags, walk Le Marais and the Seine, crepes and coffee.'],['Evening','Dinner at a proper bistro. The Eiffel Tower sparkles for five minutes at the top of every hour after dark.']],
+  ['Day 3','Thu','Paris to Athens','Dinner under the Acropolis',['Day','Late morning flight, 3 hours 10 minutes. You are in Athens by late afternoon.'],['Evening','Walk Plaka, the old town at the foot of the hill. Dinner on a rooftop with the Parthenon lit up above you.']],
+  ['Day 4','Fri','The Acropolis','Up early, before the tour buses',['Morning','Acropolis and the Parthenon at the 8 am opening with a guide, then the Acropolis Museum.'],['Afternoon','The ancient Agora, a long lunch in Plaka.'],['Evening','Sunset from Lycabettus Hill, the whole city at your feet. Cape Sounion instead if you ticked it.']],
+  ['Day 5','Sat','Delphi','The center of the ancient world',['Day','Private driver into the mountains, two and a half hours each way. The Temple of Apollo and the theater sit on the side of Mount Parnassus.'],['Afternoon','Lunch in Arachova, a stone ski village on the way back.'],['Tip','A long day in the car. Swap it for a slow Athens day and the food walk if you would rather.']],
+  ['Day 6','Sun','To Nafplio','Corinth Canal, Mycenae, then the harbor',['Day','Driver south: stop on the bridge over the Corinth Canal, then Mycenae and its Lion Gate, 3,300 years old.'],['Evening','Nafplio: marble lanes, bougainvillea, a castle on a rock in the bay. Fish dinner on the water.']],
+  ['Day 7','Mon','Nafplio','The slow day',['Morning','Epidaurus, a 2,300 year old theater where a whisper on stage carries to the top row.'],['Afternoon','Climb to Palamidi fortress or just walk the sea path. Wine tasting in Nemea is 30 minutes away.'],['Evening','Gelato on the square. Nafplio is known for it.']],
+  ['Day 8','Tue','Fly to Santorini','On the cliff by sunset',['Day','Two hour drive back to Athens airport and a 55 minute flight.'],['Evening','Check in on the caldera rim. First sunset from your own terrace.'],['Tip','March is the quiet season here. Pick a hotel that is open all year, and expect some restaurants to still be closed.']],
+  ['Day 9','Wed','Santorini','The walk along the rim, and the birthday',['Morning','Walk the cliff path from Fira toward Oia, as far as you feel like. Every turn is a postcard.'],['Afternoon','Wineries if you ticked them.'],['Evening','Birthday dinner on the caldera at sunset.'],'bday'],
+  ['Day 10','Thu','Oia','Blue domes with nobody in the way',['Morning','Oia before lunch, photographer if you ticked it.'],['Afternoon','Akrotiri, a town buried by the volcano 3,600 years ago, and the Red Beach.'],['Evening','Catamaran if you ticked it and the sea allows. Otherwise sunset from the castle in Oia.']],
+  ['Day 11','Fri','Back to Paris','Two short flights, one last dinner',['Day','Morning flight to Athens, afternoon flight to Paris, landing around 7:30 pm.'],['Evening','Last dinner in Paris. Stay near the airport or in the city, your call.']],
+  ['Day 12','Sat','Home','Paris to Phoenix nonstop',['Day','10:40 am flight in a flat bed. You land in Phoenix just before 2 pm the same day.']]],
+ gal:[['gr-oia','Oia, Santorini'],['eu-paris','A night in Paris on the way'],['gr-acropolis','The Acropolis over Athens'],['gr-parthenon','The Parthenon'],['gr-plaka','Taverna steps in Plaka, Athens'],['gr-delphi','Delphi'],['gr-bourtzi','The castle in the bay at Nafplio'],['gr-epidaurus','The theater at Epidaurus'],['gr-caldera','The Santorini caldera and its volcano'],['gr-bluedome','Blue dome over the caldera'],['gr-oia2','Oia in the evening light'],['gr-sunset','Sunset in Oia'],['gr-sounion','Temple of Poseidon at Cape Sounion']],
+ steps:['Open a free Flying Blue account at airfrance.us. One account can book both seats.','Search Phoenix to Paris, one way, 2 passengers, Business, paying with Miles. Use the month view and look for 45,000 mile days. The Phoenix flight runs Tuesday, Thursday and Saturday in March.','Search the way home separately: Paris to Phoenix, same nonstop.','Only when both directions show for two, transfer points: all 100,000 Amex first, then Capital One for the rest. Both arrive right away. Book and pay the taxes, about $600 per person round trip.','Sale seats cannot be changed, so lock the dates before you book. If sale days are gone, the normal 60,000 price still fits your points.','Then buy Paris to Athens and back on the Capital One card. On December 16 business class for two was $969 out on Aegean (11:40 am, March 17) and $860 back (5:00 pm, March 26). Regular seats cost a good deal less.','Buy Athens to Santorini the same way. It was $151 for two one way, with ten flights a day. Put Santorini to Athens and Athens to Paris on one Aegean ticket so the connection is protected.','When the charges post, cover them with the leftover Capital One miles at 1 cent each.'],
+ best:'Ruins, sea views and Santorini without the crowds. Slower, with one flight between each stop instead of long train days.',wx:'Paris 55°F, Athens 62°F, Santorini 60°F. Too cold to swim.'}
 ];
 const BY=Object.fromEntries(TRIPS.map(t=>[t.id,t]));
 let S={trip:'europe',tier:'nice',promo:true,add:{}};
@@ -354,7 +322,7 @@ function renderTrip(){
   <div class="box"><h4>Your points</h4>
     <div class="bar" role="img" aria-label="${k(c.amex)} Amex and ${k(c.cap)} Capital One used, ${k(c.left)} left"><i class="amex" style="width:${c.amex/W*100}%"></i><i class="cap" style="width:${c.cap/W*100}%"></i><i class="left" style="width:${c.left/W*100}%"></i></div>
     <div class="legend num"><span><i style="background:#8fb8ff"></i>Amex used ${c.amex.toLocaleString('en-US')}</span><span><i style="background:var(--accent)"></i>Capital One used ${c.cap.toLocaleString('en-US')}</span><span><i style="background:#2b3140"></i>Left over ${c.left.toLocaleString('en-US')}</span></div>
-    <p style="font-size:.92rem;color:var(--muted)">${t.air?t.air.note.replace('{short}',fmt(c.fees)):`Four seats at ${c.seat.toLocaleString('en-US')} each. The leftover Capital One miles wipe ${fmt(c.credit)} of hotel and train charges off the card.`}</p>
+    <p style="font-size:.92rem;color:var(--muted)">${t.air?t.air.note.replace('{short}',fmt(c.fees)):`Four seats at ${c.seat.toLocaleString('en-US')} each. The leftover Capital One miles wipe ${fmt(c.credit)} of hotel and ${t.id==='greece'?'flight':'train'} charges off the card.`}</p>
   </div>
   <div class="box"><h4>What it costs, for two</h4><table>
     <tr><td>${t.air?'Flights up front, both ways':'Business class flights'}</td><td class="pts">${c.pts.toLocaleString('en-US')} pts</td></tr>
