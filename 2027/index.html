@@ -3,162 +3,103 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lie-flat trip picker</title>
-<meta name="claude:search" content="An interactive trip planner comparing two ten night trips for two flown in lie-flat business class on credit card points: Europe or Greece. Pick a trip, switch hotel level, tick add-ons and watch the points and cash totals update, with a day by day plan and booking steps. Dark photo-led travel page, itinerary chooser, vacation planner.">
+<title>Greece, March 2027</title>
+<meta property="og:title" content="Greece, March 2027">
+<meta property="og:description" content="Twelve days for two: Paris, Athens, Nafplio and Santorini.">
+<meta property="og:image" content="https://loawb.github.io/march-adventure/2027/img/gr-oia.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700;800&display=swap">
 <style>
-/* Layout idea: photo hero, a points wallet, two trip cards, then one live trip panel whose numbers react to every control. Single dark theme by choice. */
-:root{
-  --bg:#0b0d12; --panel:#12151d; --ink:#f4f1ec; --muted:#a9adb8; --line:rgba(255,255,255,.12);
-  --eu:#f4c06a; --db:#ff8a5b; --sa:#7fd6a0; --mv:#4fd6e0; --tc:#ff9a76; --gr:#4fd6e0; --accent:var(--eu);
-  --display:"Gloock","Didot",Georgia,serif; --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
-  color-scheme:dark;
-}
+/* A trip told in photographs: full screen hero, a route of five stops, then twelve days. Every day is a photo you tap; inside, each part of the day is another photo. No prices anywhere. */
+:root{--bg:#0b0d12;--panel:#12151d;--ink:#f6f2ea;--muted:#aeb2bd;--line:rgba(255,255,255,.12);--accent:#6fdbe3;--gold:#f1c57a;
+  --display:"Gloock","Didot",Georgia,serif;--body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{max-width:100%;display:block}
-h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
-p{margin:0}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+p,figure{margin:0}
 button{font:inherit;color:inherit;cursor:pointer}
-a{color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.wrap{max-width:1120px;margin:0 auto;padding-inline:20px}
-.eyebrow{font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);transition:color .6s}
-.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:820px;margin:0 auto;padding-inline:16px}
+.eyebrow{font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);font-weight:700}
 
-/* hero */
-.hero{position:relative;min-height:520px;overflow:hidden;display:grid;place-items:center;text-align:center;padding:90px 20px 70px}
-.slides{position:absolute;inset:0}
-.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.1);transition:opacity 1.5s ease,transform 7s linear}
+.hero{position:relative;min-height:100svh;display:grid;place-items:end center;text-align:center;padding:0 20px 13svh;overflow:hidden}
+.slides,.slides img{position:absolute;inset:0;width:100%;height:100%}
+.slides img{object-fit:cover;opacity:0;transform:scale(1.1);transition:opacity 1.6s ease,transform 8s linear}
 .slides img.on{opacity:1;transform:scale(1)}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.45),rgba(11,13,18,.55) 55%,var(--bg) 99%)}
-.hero-in{position:relative;z-index:2;display:grid;gap:18px;justify-items:center;max-width:860px}
-.hero h1{font-size:clamp(2.7rem,10vw,6.2rem)}
-.hero h1 em{font-style:italic;color:var(--accent);transition:color .8s}
-.hero .sub{font-size:clamp(1.02rem,2.6vw,1.3rem);max-width:36ch;color:#e6e2dc}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.28),rgba(0,0,0,0) 30%,rgba(11,13,18,.5) 62%,var(--bg) 99%)}
+.hero-in{position:relative;z-index:2;display:grid;gap:14px;justify-items:center;max-width:640px}
+.hero h1{font-size:clamp(4.4rem,22vw,9.5rem);letter-spacing:-.01em}
+.hero p{font-size:clamp(1.05rem,3.4vw,1.3rem);color:#ece8e0;max-width:30ch}
+.cue{margin-top:10px;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
 
-/* wallet */
-.wallet{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:-28px;position:relative;z-index:3}
-.tile{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:grid;gap:2px}
-.tile b{font-family:var(--display);font-weight:400;font-size:clamp(1.5rem,5vw,2.3rem);line-height:1.1}
-.tile span{color:var(--muted);font-size:.85rem}
-.tile.total b{color:var(--accent);transition:color .6s}
-.alert{margin-top:14px;border:1px solid var(--eu);background:rgba(244,192,106,.09);border-radius:16px;padding:14px 18px;font-size:.96rem}
-.alert b{color:var(--eu)}
+.lead{padding:54px 0 26px;display:grid;gap:14px}
+.lead h2{font-size:clamp(2rem,7vw,3rem)}
+.lead p{color:#d9d5cd}
+.stops{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;margin:10px -16px 0;padding:4px 16px 12px;scrollbar-width:none}
+.stops::-webkit-scrollbar{display:none}
+.stop{flex:0 0 132px;scroll-snap-align:start;position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;border:0;padding:0;background:#151922;text-align:left}
+.stop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stop::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85),transparent 60%)}
+.stop span{position:absolute;z-index:1;left:12px;right:10px;bottom:10px;display:grid}
+.stop b{font-family:var(--display);font-weight:400;font-size:1.25rem;line-height:1.1}
+.stop i{font-style:normal;font-size:.74rem;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;font-weight:700}
 
-/* chooser */
-.intro{padding-block:64px 26px;display:grid;gap:12px;max-width:720px}
-.intro h2{font-size:clamp(2rem,6vw,3.2rem)}
-.intro p{color:var(--muted)}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{position:relative;border:2px solid transparent;padding:0;border-radius:22px;overflow:hidden;aspect-ratio:3/4;background:#111;text-align:left;isolation:isolate;transition:border-color .3s,transform .3s}
-.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.card:hover img{transform:scale(1.07)}
-.card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,.05) 60%);z-index:1}
-.card.sel{border-color:var(--c)}
-.card.flash{transform:scale(1.03);border-color:var(--c)}
-.c-body{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:20px;display:grid;gap:4px}
-.c-num{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--c)}
-.card h3{font-size:clamp(1.7rem,3.4vw,2.3rem)}
-.c-vibe{color:#ddd;font-size:.94rem}
-.c-meta{margin-top:6px;font-weight:700;font-size:.86rem;color:var(--c)}
-.fate{margin:22px auto 0;display:block;background:none;border:1px solid var(--line);border-radius:999px;padding:12px 22px;font-weight:700}
-.fate:hover{border-color:var(--accent)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:26px 0 6px}
+.bar h2{font-size:clamp(1.7rem,6vw,2.4rem)}
+.all{background:none;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:.84rem;font-weight:700;white-space:nowrap}
 
-/* trip panel */
-.trip{margin-top:54px;border-top:1px solid var(--line);padding-top:44px;display:grid;gap:34px}
-.t-head{display:grid;gap:12px}
-.t-head h2{font-size:clamp(2.3rem,8vw,4.4rem)}
-.t-head p{color:#ddd;max-width:60ch}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:2px}
-.stat b{font-size:1.25rem;font-weight:800;color:var(--accent)}
-.stat span{color:var(--muted);font-size:.8rem}
-h3.sec{font-size:1.65rem;margin-bottom:14px}
+.chap{padding:38px 0 14px;display:grid;gap:6px;scroll-margin-top:8px}
+.chap h3{font-size:clamp(2.2rem,9vw,3.4rem)}
+.chap .stay{color:#d9d5cd;font-size:.98rem;max-width:52ch}
+.chap .stay b{color:var(--gold);font-weight:700}
 
-.route{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
-.stop{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px;display:grid;gap:0;min-width:0}
-.stop b{font-weight:800}
-.stop span{font-size:.8rem;color:var(--muted)}
-.leg{align-self:center;font-size:.76rem;color:var(--accent);letter-spacing:.04em;white-space:nowrap}
-.leg::before{content:"";display:inline-block;width:18px;height:1px;background:var(--accent);vertical-align:middle;margin-right:6px}
-.leg::after{content:"";display:inline-block;width:18px;height:1px;background:var(--accent);vertical-align:middle;margin-left:6px}
+.days{display:grid;gap:14px}
+details.day{border-radius:22px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
+details.day[open]{border-color:rgba(111,219,227,.55)}
+summary{list-style:none;cursor:pointer;position:relative;display:block;aspect-ratio:4/5;max-height:78svh;width:100%;overflow:hidden;background:#151922}
+summary::-webkit-details-marker{display:none}
+summary img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+details.day[open] summary img,summary:hover img{transform:scale(1.05)}
+summary::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.9),rgba(0,0,0,.1) 55%,rgba(0,0,0,.3))}
+.s-top{position:absolute;z-index:1;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pill{background:rgba(11,13,18,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:999px;padding:6px 12px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800}
+.pill.bd{background:var(--gold);color:#17120a}
+.s-in{position:absolute;z-index:1;left:18px;right:18px;bottom:16px;display:grid;gap:4px}
+.s-in h4{font-family:var(--display);font-weight:400;font-size:clamp(2rem,8.4vw,3rem);line-height:1.05;margin:0}
+.s-in p{color:#e9e5dd;font-size:1rem}
+.open{margin-top:8px;display:inline-flex;align-items:center;gap:8px;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:800}
+.open::after{content:"›";font-size:1.2rem;line-height:1;transition:transform .3s;display:inline-block}
+details[open] .open::after{transform:rotate(90deg)}
+details[open] .open .o1,.open .o2{display:none}
+details[open] .open .o2{display:inline}
 
-.controls{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:12px;align-content:start}
-.box h4{margin:0;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:700}
-.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.seg button{flex:1;background:none;border:0;padding:11px 8px;font-weight:700;color:var(--muted)}
-.seg button[aria-pressed="true"]{background:var(--accent);color:#14100a}
-.opt{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
-.opt:first-of-type{border-top:0}
-.opt input{width:22px;height:22px;margin-top:3px;accent-color:var(--accent);flex:none}
-.opt .o-t{flex:1;min-width:0}
-.opt .o-t small{display:block;color:var(--muted);font-size:.84rem;line-height:1.4}
-.opt .o-p{font-weight:800;color:var(--accent);white-space:nowrap}
+.body{padding:16px 14px 18px;display:grid;gap:18px}
+.mo{display:grid;gap:10px}
+.mo figure{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:3/2;background:#151922}
+.mo figure img{width:100%;height:100%;object-fit:cover}
+.mo figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 9px;background:linear-gradient(to top,rgba(0,0,0,.8),transparent);font-size:.8rem;color:#eee;font-weight:600}
+.mo .when{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:800}
+.mo p{color:#e4e0d8;padding-inline:4px}
+.mo .when{padding-inline:4px}
+.note{border-left:2px solid var(--gold);padding-left:12px;margin-inline:4px;color:var(--muted);font-size:.92rem}
 
-.bar{display:flex;height:30px;border-radius:10px;overflow:hidden;background:#1c2029}
-.bar i{display:block;height:100%;transition:width .5s ease}
-.bar .amex{background:#8fb8ff}.bar .cap{background:var(--accent)}.bar .left{background:#2b3140}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.86rem;color:var(--muted)}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
-table{width:100%;border-collapse:collapse}
-td,th{padding:10px 0;border-top:1px solid var(--line);text-align:left;vertical-align:top;font-weight:500}
-td:last-child,th:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-tr.tot td{font-weight:800;font-size:1.15rem;color:var(--accent);border-top:2px solid var(--accent)}
-td.pts{color:#8fb8ff}
-td.minus{color:var(--sa)}
+.end{margin:60px 0 26px;text-align:center;display:grid;gap:12px;justify-items:center}
+.end h2{font-size:clamp(2.2rem,9vw,3.6rem)}
+.end p{color:#d9d5cd;max-width:44ch}
+.foot{margin:30px 0 70px;color:var(--muted);font-size:.8rem}
+.foot summary{all:unset;cursor:pointer;display:block;text-align:center}
+.foot ul{padding-left:18px}
+.foot a{color:var(--muted)}
 
-.days{display:grid;gap:8px}
-details.day{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-details.day[open]{border-color:var(--accent)}
-details.day summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:86px 1fr 18px;gap:12px;align-items:center}
-details.day summary::-webkit-details-marker{display:none}
-.d-n{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700}
-.d-t b{display:block;font-weight:800}
-.d-t span{color:var(--muted);font-size:.9rem}
-.chev{transition:transform .3s;color:var(--muted)}
-details[open] .chev{transform:rotate(90deg)}
-.d-body{padding:0 16px 16px;display:grid;gap:8px;color:#dcd8d2;font-size:.96rem}
-.d-body .row{display:grid;grid-template-columns:86px 1fr;gap:12px}
-.d-body .row em{font-style:normal;color:var(--muted);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;padding-top:3px}
-.tip{border-left:2px solid var(--accent);padding-left:12px;color:var(--muted);font-size:.9rem}
-.bday{display:inline-block;margin-left:8px;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;background:var(--accent);color:#14100a;border-radius:999px;padding:2px 9px;font-weight:800;vertical-align:middle}
-
-.gal-wrap{position:relative}
-.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
-.shot{flex:0 0 min(78%,360px);min-width:0;scroll-snap-align:start;border-radius:18px;overflow:hidden;position:relative;aspect-ratio:4/5;background:#151922}
-.shot img{width:100%;height:100%;object-fit:cover}
-.shot figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 12px;background:linear-gradient(to top,rgba(0,0,0,.88),transparent);font-weight:700;font-size:.95rem}
-figure{margin:0}
-.gal-btns{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
-.gal-btns button{width:44px;height:44px;border-radius:50%;background:var(--panel);border:1px solid var(--line);font-size:1.1rem}
-
-ol.steps{margin:0;padding-left:22px;display:grid;gap:10px}
-ol.steps li::marker{color:var(--accent);font-weight:800}
-.pick{background:var(--accent);color:#14100a;border:0;border-radius:999px;padding:16px 30px;font-weight:800;font-size:1.05rem;justify-self:start}
-.picked{font-weight:700;color:var(--accent)}
-
-.compare{margin-top:60px}
-.cmp{overflow-x:auto}
-.cmp table{min-width:620px}
-.cmp th,.cmp td{padding-right:18px}
-.cmp th:nth-child(3){white-space:nowrap}
-.cmp th{color:var(--muted);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
-.cmp td:last-child,.cmp th:last-child{text-align:left;white-space:normal}
-.foot{margin:56px 0 80px;color:var(--muted);font-size:.86rem;display:grid;gap:10px}
-.foot summary{cursor:pointer}
-.foot li{margin-bottom:4px}
-#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
-
-@media (max-width:760px){
-  .cards{grid-template-columns:1fr}.card{aspect-ratio:16/10}
-  .stats{grid-template-columns:1fr 1fr}.controls{grid-template-columns:1fr}
-  .wallet{grid-template-columns:1fr 1fr}.wallet .total{grid-column:1/-1}
-  details.day summary{grid-template-columns:70px 1fr 14px}.d-body .row{grid-template-columns:1fr;gap:0}
+@media (min-width:700px){
+  summary{aspect-ratio:16/10}
+  .body{padding:22px;grid-template-columns:1fr 1fr;align-items:start}
+  .body .note,.body .mo.wide{grid-column:1/-1}
+  .stop{flex-basis:150px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
@@ -168,212 +109,102 @@ ol.steps li::marker{color:var(--accent);font-weight:800}
 <header class="hero">
   <div class="slides" id="slides"></div>
   <div class="hero-in">
-    <div class="eyebrow">March 2027 · Two lie-flat seats · Paid with points</div>
-    <h1>How about <em id="heroWord">Europe?</em></h1>
-    <p class="sub">Two trips for two, flown up front. Tap one and build it your way.</p>
+    <div class="eyebrow">March 2027 · For the two of us</div>
+    <h1>Greece</h1>
+    <p>Twelve days. Flat beds over the ocean, Paris on both ends, Athens, a harbor town, and a cliff in Santorini.</p>
+    <div class="cue">Scroll</div>
   </div>
 </header>
 
 <main class="wrap">
-  <section class="wallet" aria-label="Points you have">
-    <div class="tile"><b class="num">350,000</b><span>Capital One miles</span></div>
-    <div class="tile"><b class="num">100,000</b><span>Amex points</span></div>
-    <div class="tile total"><b class="num">450,000</b><span>to spend on flights</span></div>
-  </section>
-  <div class="alert"><b>Time sensitive:</b> Air France has business class from Phoenix to Paris on sale for 45,000 miles each way, down from 60,000. It has to be booked by December 31, 2026 for travel through May 31, 2027. Both trips below use that flight, so both cost the same points. <a href="plan/">See the full Europe travel plan: flights, trains and transfers.</a></div>
-
-  <section class="intro">
-    <h2>Pick your trip</h2>
-    <p>Both trips fly the same nonstop from Phoenix to Paris and fit inside the 450,000 points with plenty left over. Europe goes by train through France, Switzerland and Italy. Greece adds a short flight to Athens and the islands. The numbers under each trip change as you switch hotel level and tick extras.</p>
-  </section>
-  <div class="cards" id="cards"></div>
-  <button class="fate" id="fate" type="button">Can't decide? Let fate pick</button>
-
-  <section class="trip" id="trip" aria-live="polite"></section>
-
-  <section class="compare">
-    <h3 class="sec">Side by side</h3>
-    <div class="cmp"><table id="cmp"></table></div>
+  <section class="lead">
+    <div class="eyebrow">The shape of it</div>
+    <h2>Five stops, five star all the way</h2>
+    <p>We fly nonstop from Phoenix to Paris in beds that lie flat, then take it slow: a night in Paris, three in Athens under the Acropolis, two in a little harbor town, three on the cliff in Santorini, and one last Paris night on the way home. Private drivers between places. Nothing to carry, nothing to figure out.</p>
+    <div class="stops" id="stops"></div>
   </section>
 
-  <footer class="foot">
-    <p><b>Read this before booking.</b> Point prices are the published starting rates as of December 16, 2026. I have not checked live seat availability for two on any date. Award seats for two in March are limited, so find the seats first and only then move points. Transfers cannot be undone.</p>
-    <p>For Greece, the Paris to Athens and Athens to Santorini fares are real ones I read on December 16, 2026 for mid to late March. They move every day.</p>
-    <p>Cash figures are my estimates for two people in March and will move with dates and exchange rates. "Leftover points" assumes Capital One miles erase travel charges at 1 cent each, which is how Venture cards work.</p>
-    <details><summary>Photo credits</summary><ul id="credits"></ul></details>
-  </footer>
+  <div class="bar"><h2>Day by day</h2><button class="all" id="all" type="button">Open every day</button></div>
+  <div id="trip"></div>
+
+  <section class="end">
+    <div class="eyebrow">That's the trip</div>
+    <h2>Pack a sweater and something nice for dinner</h2>
+    <p>March in Greece is spring: about 60 degrees and sunny, wildflowers everywhere, and almost nobody else there. The sea is still too cold to swim, so this one is about views, food, old stones and sunsets.</p>
+  </section>
+  <footer class="foot"><details><summary>Photo credits</summary><ul id="credits"></ul></details></footer>
 </main>
-<canvas id="confetti"></canvas>
 
 <script>
-const $=(s,r=document)=>r.querySelector(s), fmt=n=>'$'+Math.round(n).toLocaleString('en-US'), k=n=>Math.round(n/1000)+'k';
-const WALLET={amex:100000,cap:350000};
-const TRIPS=[
-{id:'europe',c:'var(--eu)',name:'Europe',sub:'Paris, the Alps and Italy',vibe:'Paris lights, snowy Alps, Lake Como, Tuscan wine, Rome',
- hero:'eu-paris',card:'eu-jungfrau',nights:10,door:'12 days door to door',
- blurb:'The one with a nonstop from Phoenix. Land in Paris, ride trains through the Swiss Alps to Lake Como, eat your way down Italy, fly home from Rome.',
- flight:'Air France, nonstop',seat:{promo:45000,std:60000},fees:1200,position:0,
- flightNote:'Phoenix to Paris nonstop in a lie-flat suite, about 10 hours. Home from Rome with a short hop to Paris.',
- route:[['Paris',3],['TGV + mountain train, 6 h'],['Grindelwald',2],['Scenic train, 5 h'],['Lake Como',1],['Train, 3.5 h'],['Florence',2],['Fast train, 1.5 h'],['Rome',2]],
- hotels:{nice:3300,luxe:7750},moves:950,movesLabel:'Trains across France, Switzerland and Italy',ex:1350,food:{nice:2000,luxe:3200},
- addons:[
-  {id:'jung',t:'Jungfraujoch, the Top of Europe',d:'Cog train to 11,333 ft, ice palace, glacier views',cash:480},
-  {id:'seine',t:'Seine dinner cruise',d:'Three courses floating past the Eiffel Tower',cash:260},
-  {id:'boat',t:'Private wooden boat on Lake Como',d:'One hour past the villas, just you two',cash:280},
-  {id:'balloon',t:'Hot air balloon over Tuscany',d:'Sunrise flight with prosecco breakfast',cash:650},
-  {id:'vat',t:'Vatican before it opens',d:'Sistine Chapel with almost nobody in it',cash:220}],
- days:[
-  ['Day 1','Tue','Fly Phoenix to Paris','Lie-flat on Air France, nonstop',['Afternoon','Leave Sky Harbor around 4 pm. Champagne, a real dinner, then a flat bed.'],['Tip','Eat light and sleep right after dinner. You land at 10:30 am Paris time.']],
-  ['Day 2','Wed','Paris, first night','Le Marais, the Seine, the tower sparkling',['Afternoon','Drop bags, walk Le Marais, crepes and coffee.'],['Evening','Sunset along the Seine. The Eiffel Tower sparkles for five minutes at the top of every hour after dark.']],
-  ['Day 3','Thu','Paris, the classics','Louvre early, Montmartre at sunset',['Morning','Louvre at the 9 am entry, then the Tuileries garden.'],['Evening','Montmartre and Sacre-Coeur for sunset, dinner at a proper bistro.']],
-  ['Day 4','Fri','Versailles or wander','Your call, then a river dinner',['Morning','Palace of Versailles, or stay in town for Sainte-Chapelle and the Latin Quarter.'],['Evening','Seine dinner cruise if you ticked it.']],
-  ['Day 5','Sat','Into the Swiss Alps','High speed train, then up the mountain',['Day','TGV from Paris to Basel, then Interlaken and the little train up to Grindelwald.'],['Evening','Cheese fondue under the north face of the Eiger.']],
-  ['Day 6','Sun','On top of the Alps','Snow, glaciers, waterfalls, spa',['Morning','Jungfraujoch if you ticked it, or the First Cliff Walk.'],['Afternoon','Lauterbrunnen, the valley with 72 waterfalls. Hotel spa after.'],['Tip','March is still full winter up here. Bring a real jacket.']],
-  ['Day 7','Mon','Over the Alps to Lake Como','One of the great train days',['Day','Through the Lotschberg and Simplon tunnels into Italy, change in Milan, on to Varenna.'],['Evening','Ferry to Bellagio, aperitivo on the water.'],['Tip','Como is quiet in March. Some villas open mid month, so check dates.']],
-  ['Day 8','Tue','Florence','The Duomo and the bridge at dusk',['Day','Train to Florence by early afternoon. Climb the Duomo or just stare at it.'],['Evening','Ponte Vecchio at sunset, bistecca alla fiorentina for dinner.']],
-  ['Day 9','Wed','Tuscany','Wine estate lunch in the hills',['Day','Driver into Chianti: two wineries, a long lunch, San Gimignano on the way back.'],['Evening','Birthday dinner in Florence.'],'bday'],
-  ['Day 10','Thu','Florence to Rome','David in the morning, Trevi at night',['Morning','See David at the Accademia, then the fast train to Rome.'],['Evening','Pantheon, Trevi Fountain, carbonara in a side street.']],
-  ['Day 11','Fri','Rome','Colosseum, Forum, Trastevere',['Morning','Vatican early entry if you ticked it.'],['Afternoon','Guided Colosseum and Roman Forum.'],['Evening','Last dinner in Trastevere.']],
-  ['Day 12','Sat','Home','Rome to Paris to Phoenix',['Day','Short hop to Paris, then the nonstop home in a flat bed. You land the same afternoon.']]],
- gal:[['eu-paris','The Eiffel Tower after dark'],['eu-louvre','The Louvre'],['eu-alps','Lauterbrunnen valley'],['eu-jungfrau','Grindelwald under the Eiger'],['eu-como','Varenna on Lake Como'],['eu-florence','Florence from above'],['eu-tuscany','Tuscany'],['eu-rome','The Colosseum']],
- steps:['Open a free Flying Blue account at airfrance.us. One account can book both seats.','Search Phoenix to Paris, one way, 2 passengers, Business, paying with Miles. Use the month view and look for 45,000 mile days. The Phoenix flight runs about three days a week in winter, so check which days.','Search the way home separately: Rome to Phoenix. It should price the same and connect in Paris.','Only when both directions show for two, transfer points: all 100,000 Amex first, then Capital One for the rest. Both arrive right away.','Book and pay the taxes, about $600 per person round trip.','Sale seats cannot be changed, so lock the dates before you book. If sale days are gone, the normal 60,000 price still fits your points.'],
- best:'Variety. Four very different places and the easiest flights.',wx:'Paris 55°F, Alps snowy, Italy 60°F'},
-
-{id:'greece',c:'var(--gr)',name:'Greece',sub:'Athens, the old coast and Santorini, with Paris on both ends',vibe:'The Acropolis, a Venetian harbor town, Santorini sunsets, a night in Paris each way',
- hero:'gr-oia',card:'gr-bluedome',nights:10,door:'12 days door to door',
- blurb:'Same nonstop flat bed from Phoenix, a slower trip once you land. A night in Paris, three in Athens under the Acropolis, two in the harbor town of Nafplio, three on the cliff in Santorini, and one more Paris night before the flight home. March is the quiet season: mild, green, almost no crowds, and too cold to swim.',
- flight:'Air France, nonstop',flat:'Lie-flat Phoenix to Paris both ways',seat:{promo:45000,std:60000},fees:1200,position:0,
- flightNote:'Phoenix to Paris nonstop in a lie-flat suite, about 10 hours, the same flight as the Europe trip. The nonstop does not line up with a same day Air France flight to Athens in either direction, so this trip sleeps in Paris one night each way and takes a 3 hour 10 minute flight between Paris and Athens. That short flight is a regular business seat, not a bed.',
- tierNote:{nice:'Four star hotels with a view: the Acropolis in Athens, the sea in Santorini.',luxe:'Five star all the way, with a cliff suite and private plunge pool in Santorini.'},
- route:[['Paris',1],['Flight to Athens, 3 h 10'],['Athens',3],['Driver, 2 h, by the Corinth Canal and Mycenae'],['Nafplio',2],['Drive back to Athens airport, 55 minute flight'],['Santorini',3],['Flights to Athens and on to Paris'],['Paris',1]],
- hotels:{nice:2500,luxe:7200},moves:3000,movesLabel:'Paris to Athens and back up front, Santorini flights, drivers and taxis',ex:1300,food:{nice:1800,luxe:2900},
- addons:[
-  {id:'cat',t:'Catamaran around the Santorini caldera',d:'Sunset sail past the volcano with dinner on board. In March it runs only when the sea is calm.',cash:380},
-  {id:'sounion',t:'Sunset at the Temple of Poseidon',d:'Private driver down the Athens coast to Cape Sounion, 2,400 year old columns over the sea',cash:260},
-  {id:'wine',t:'Santorini wine afternoon',d:'Private driver to three cliff wineries, tasting the island whites as the sun drops',cash:330},
-  {id:'food',t:'Athens food walk',d:'Four hours of markets, souvlaki, loukoumades and a rooftop glass of wine with a local',cash:190},
-  {id:'photo',t:'Photographer in Oia',d:'One hour at the blue domes with a pro. March means nobody else in the frame.',cash:350}],
- days:[
-  ['Day 1','Tue','Fly Phoenix to Paris','Lie-flat on Air France, nonstop',['Afternoon','Leave Sky Harbor around 4 pm. Champagne, a real dinner, then a flat bed.'],['Tip','Eat light and sleep right after dinner. You land at 10:30 am Paris time.']],
-  ['Day 2','Wed','One night in Paris','A walk, a bistro, the tower sparkling',['Afternoon','Drop bags, walk Le Marais and the Seine, crepes and coffee.'],['Evening','Dinner at a proper bistro. The Eiffel Tower sparkles for five minutes at the top of every hour after dark.']],
-  ['Day 3','Thu','Paris to Athens','Dinner under the Acropolis',['Day','Late morning flight, 3 hours 10 minutes. You are in Athens by late afternoon.'],['Evening','Walk Plaka, the old town at the foot of the hill. Dinner on a rooftop with the Parthenon lit up above you.']],
-  ['Day 4','Fri','The Acropolis','Up early, before the tour buses',['Morning','Acropolis and the Parthenon at the 8 am opening with a guide, then the Acropolis Museum.'],['Afternoon','The ancient Agora, a long lunch in Plaka.'],['Evening','Sunset from Lycabettus Hill, the whole city at your feet. Cape Sounion instead if you ticked it.']],
-  ['Day 5','Sat','Delphi','The center of the ancient world',['Day','Private driver into the mountains, two and a half hours each way. The Temple of Apollo and the theater sit on the side of Mount Parnassus.'],['Afternoon','Lunch in Arachova, a stone ski village on the way back.'],['Tip','A long day in the car. Swap it for a slow Athens day and the food walk if you would rather.']],
-  ['Day 6','Sun','To Nafplio','Corinth Canal, Mycenae, then the harbor',['Day','Driver south: stop on the bridge over the Corinth Canal, then Mycenae and its Lion Gate, 3,300 years old.'],['Evening','Nafplio: marble lanes, bougainvillea, a castle on a rock in the bay. Fish dinner on the water.']],
-  ['Day 7','Mon','Nafplio','The slow day',['Morning','Epidaurus, a 2,300 year old theater where a whisper on stage carries to the top row.'],['Afternoon','Climb to Palamidi fortress or just walk the sea path. Wine tasting in Nemea is 30 minutes away.'],['Evening','Gelato on the square. Nafplio is known for it.']],
-  ['Day 8','Tue','Fly to Santorini','On the cliff by sunset',['Day','Two hour drive back to Athens airport and a 55 minute flight.'],['Evening','Check in on the caldera rim. First sunset from your own terrace.'],['Tip','March is the quiet season here. Pick a hotel that is open all year, and expect some restaurants to still be closed.']],
-  ['Day 9','Wed','Santorini','The walk along the rim, and the birthday',['Morning','Walk the cliff path from Fira toward Oia, as far as you feel like. Every turn is a postcard.'],['Afternoon','Wineries if you ticked them.'],['Evening','Birthday dinner on the caldera at sunset.'],'bday'],
-  ['Day 10','Thu','Oia','Blue domes with nobody in the way',['Morning','Oia before lunch, photographer if you ticked it.'],['Afternoon','Akrotiri, a town buried by the volcano 3,600 years ago, and the Red Beach.'],['Evening','Catamaran if you ticked it and the sea allows. Otherwise sunset from the castle in Oia.']],
-  ['Day 11','Fri','Back to Paris','Two short flights, one last dinner',['Day','Morning flight to Athens, afternoon flight to Paris, landing around 7:30 pm.'],['Evening','Last dinner in Paris. Stay near the airport or in the city, your call.']],
-  ['Day 12','Sat','Home','Paris to Phoenix nonstop',['Day','10:40 am flight in a flat bed. You land in Phoenix just before 2 pm the same day.']]],
- gal:[['gr-oia','Oia, Santorini'],['eu-paris','A night in Paris on the way'],['gr-acropolis','The Acropolis over Athens'],['gr-parthenon','The Parthenon'],['gr-plaka','Taverna steps in Plaka, Athens'],['gr-delphi','Delphi'],['gr-bourtzi','The castle in the bay at Nafplio'],['gr-epidaurus','The theater at Epidaurus'],['gr-caldera','The Santorini caldera and its volcano'],['gr-bluedome','Blue dome over the caldera'],['gr-oia2','Oia in the evening light'],['gr-sunset','Sunset in Oia'],['gr-sounion','Temple of Poseidon at Cape Sounion']],
- steps:['Open a free Flying Blue account at airfrance.us. One account can book both seats.','Search Phoenix to Paris, one way, 2 passengers, Business, paying with Miles. Use the month view and look for 45,000 mile days. The Phoenix flight runs Tuesday, Thursday and Saturday in March.','Search the way home separately: Paris to Phoenix, same nonstop.','Only when both directions show for two, transfer points: all 100,000 Amex first, then Capital One for the rest. Both arrive right away. Book and pay the taxes, about $600 per person round trip.','Sale seats cannot be changed, so lock the dates before you book. If sale days are gone, the normal 60,000 price still fits your points.','Then buy Paris to Athens and back on the Capital One card. On December 16 business class for two was $969 out on Aegean (11:40 am, March 17) and $860 back (5:00 pm, March 26). Regular seats cost a good deal less.','Buy Athens to Santorini the same way. It was $151 for two one way, with ten flights a day. Put Santorini to Athens and Athens to Paris on one Aegean ticket so the connection is protected.','When the charges post, cover them with the leftover Capital One miles at 1 cent each.'],
- best:'Ruins, sea views and Santorini without the crowds. Slower, with one flight between each stop instead of long train days.',wx:'Paris 55°F, Athens 62°F, Santorini 60°F. Too cold to swim.'}
+const $=(s,r=document)=>r.querySelector(s);
+const HERO=['gr-oia','gr-night','gr-bluedome','gr-sunset'];
+const STOPS=[['paris','Paris','1 night','eu-paris'],['athens','Athens','3 nights','gr-acropolis'],['nafplio','Nafplio','2 nights','gr-bourtzi'],['santorini','Santorini','3 nights','gr-bluedome'],['paris2','Paris','1 night','x-sacre']];
+// chapter: [id, name, nights, where you stay]; day: [n, weekday, title, line, cover, moments[], flags]; moment: [when, text, photo, caption] or ['Note', text]
+const CH=[
+ {id:'fly',name:'Up and away',sub:'Phoenix to Paris',stay:'',days:[
+  [1,'Tue','Fly to Paris','A flat bed, nonstop from Phoenix','x-plane',[
+   ['Afternoon','We leave Sky Harbor around 4 pm on Air France. Champagne before takeoff, a real dinner, then the seat turns into a bed.'],
+   ['Overnight','Sleep over the Atlantic. We wake up to breakfast and land in Paris at 10:30 in the morning.']]]]},
+ {id:'paris',name:'Paris',sub:'1 night',stay:'<b>Where we stay:</b> a five star hotel in the middle of the city, close enough to walk everywhere.',days:[
+  [2,'Wed','One night in Paris','A walk, a bistro, the tower sparkling','eu-paris',[
+   ['Afternoon','Drop the bags and wander Le Marais. Crepes, coffee, no plan.','x-cafe','A terrace and nowhere to be'],
+   ['Evening','Dinner at a proper bistro, then down to the river. The Eiffel Tower sparkles for five minutes at the top of every hour after dark.','x-seine','The Seine at dusk']]]]},
+ {id:'athens',name:'Athens',sub:'3 nights',stay:'<b>Where we stay:</b> five star, with the Acropolis outside the window and a rooftop to watch it light up at night.',days:[
+  [3,'Thu','Paris to Athens','Dinner under the Acropolis','gr-night',[
+   ['Day','A late morning flight, three hours, sitting up front. We are in Athens by late afternoon and a driver takes us to the hotel.'],
+   ['Evening','A walk through Plaka, the old town at the foot of the hill, all steps and tavernas. Dinner on a rooftop with the Parthenon glowing above us.','gr-plaka','Taverna steps in Plaka']]],
+  [4,'Fri','The Acropolis','Up early, before anyone else','gr-parthenon',[
+   ['Morning','The Acropolis right at opening with our own guide, while it is still quiet. Then the museum at the bottom of the hill.','gr-caryatids','The Caryatids, holding up the porch for 2,400 years'],
+   ['Midday','A food walk with a local through the markets: souvlaki, honey doughnuts, a glass of wine on a roof.','gr-monast','Monastiraki, with the Acropolis above'],
+   ['Evening','A driver takes us down the coast to Cape Sounion. The Temple of Poseidon sits on a cliff over the sea, and we are there for sunset.','gr-sounion','Temple of Poseidon, Cape Sounion']]],
+  [5,'Sat','Delphi','The center of the ancient world','gr-delphi',[
+   ['Day','A private driver into the mountains. The Greeks believed this was the middle of the earth, and when you see where it sits on the side of Mount Parnassus you understand why.','gr-delphi2','The theater at Delphi'],
+   ['Afternoon','Lunch in Arachova, a stone village in the mountains, on the way back.','gr-arachova','Arachova'],
+   ['Note','It is a long day in the car. If we would rather sleep in and stay in Athens, we just do that.']]]]},
+ {id:'nafplio',name:'Nafplio',sub:'2 nights',stay:'<b>Where we stay:</b> the nicest small hotel in the old town, looking out over the bay and its little castle.',days:[
+  [6,'Sun','The road to Nafplio','A canal, a lost kingdom, then the harbor','gr-corinth',[
+   ['Day','Our driver heads south. First stop is the bridge over the Corinth Canal, cut straight down through the rock.'],
+   ['Afternoon','Mycenae, the hilltop palace of Agamemnon. We walk in through the Lion Gate, 3,300 years old.','gr-mycenae','The Lion Gate at Mycenae'],
+   ['Evening','Nafplio: marble lanes, bougainvillea, and a castle on a rock out in the bay. Fish dinner on the water.','gr-bourtzi','The castle in the bay']]],
+  [7,'Mon','Nafplio','The slow day','gr-nafplio',[
+   ['Morning','Epidaurus, a 2,300 year old theater where a whisper on the stage carries to the top row. We will test it.','gr-epidaurus','The theater at Epidaurus'],
+   ['Afternoon','Up to the fortress above the town for the view, or just the walk along the sea. Wine country is half an hour away if we feel like it.','gr-palamidi','Nafplio from the fortress'],
+   ['Evening','Gelato on the square. This town is known for it.']]]]},
+ {id:'santorini',name:'Santorini',sub:'3 nights',stay:'<b>Where we stay:</b> a suite cut into the cliff with our own terrace and private plunge pool, looking straight into the caldera.',days:[
+  [8,'Tue','Fly to Santorini','On the cliff by sunset','gr-caldera',[
+   ['Day','A driver back to Athens airport and a 55 minute flight to the island.'],
+   ['Evening','We check in on the rim of the caldera and do nothing at all. First sunset from our own terrace.','gr-terrace','A terrace over the caldera'],
+   ['Note','March is the quiet season here. Some places are still closed, and the ones that are open have room for us.']]],
+  [9,'Wed','Santorini','The walk along the rim, and a birthday','gr-bluedome',[
+   ['Morning','The cliff path from Fira toward Oia, as far as we feel like going. Every turn looks like a postcard.','gr-bougain','Along the rim at Imerovigli'],
+   ['Afternoon','A driver takes us to three wineries on the cliffs to taste the island whites.','gr-wine','Santorini vines grow low, in baskets, out of the wind'],
+   ['Evening','Birthday dinner on the edge of the caldera as the sun goes down.','gr-sunset','Sunset in Oia']],'bday'],
+  [10,'Thu','Oia','Blue domes with nobody in the way','gr-oia',[
+   ['Morning','Oia before lunch, with a photographer for an hour at the blue domes. In March there is nobody else in the frame.','gr-oia2','Oia'],
+   ['Afternoon','Akrotiri, a town buried by the volcano 3,600 years ago, and the Red Beach beside it.','gr-redbeach','The Red Beach'],
+   ['Evening','If the sea is calm, a catamaran around the caldera at sunset with dinner on board. If not, sunset from the old castle in Oia.','gr-boat','Sailing the caldera']]]]},
+ {id:'paris2',name:'Paris again',sub:'1 night',stay:'<b>Where we stay:</b> five star again, one more night in the city.',days:[
+  [11,'Fri','Back to Paris','Two short flights, one last dinner','x-sacre',[
+   ['Day','A morning flight to Athens and an afternoon flight on to Paris. We land around 7:30 in the evening.'],
+   ['Evening','One last dinner in Paris.','eu-louvre','The Louvre after dark']]],
+  [12,'Sat','Home','Paris to Phoenix, nonstop','x-phx',[
+   ['Day','A 10:40 flight, in a flat bed again. We land in Phoenix just before 2 pm the same day, with the whole afternoon to nap.']]]]}
 ];
-const BY=Object.fromEntries(TRIPS.map(t=>[t.id,t]));
-let S={trip:'europe',tier:'nice',promo:true,add:{}};
-
-function calc(t,s=S){
-  const on=t.addons.filter(a=>s.add[t.id+':'+a.id]);
-  const hotels=t.hotels[s.tier], food=t.food[s.tier], extras=on.reduce((n,a)=>n+a.cash,0);
-  let seat=0,pts,amex,cap,fees=t.fees;
-  if(t.air){ // no award chart: Amex buys what JetBlue points can, Capital One miles erase the rest at 1 cent
-    amex=t.air.amexPts; const rest=t.air.cash-t.air.amexCovers; cap=Math.min(WALLET.cap,Math.round(rest*100)); pts=amex+cap; fees=rest-cap/100;
-  } else {
-    seat=(t.seat.promo&&s.promo)?t.seat.promo:t.seat.std;
-    pts=seat*4+on.reduce((n,a)=>n+(a.pts||0),0); amex=Math.min(WALLET.amex,pts); cap=pts-amex;
-  }
-  const left=WALLET.amex+WALLET.cap-pts;
-  const credit=Math.min((WALLET.cap-cap)*0.01,hotels+t.moves);
-  const total=fees+t.position+hotels+t.moves+t.ex+food+extras-credit;
-  return {seat,pts,amex,cap,left,fees,hotels,food,extras,credit,total,nights:t.nights+on.reduce((n,a)=>n+(a.nights||0),0),on};
-}
-const img=(key,alt)=>`<img src="img/${key}.jpg" alt="${alt||''}" loading="lazy" onerror="this.closest('figure')?this.closest('figure').remove():this.style.visibility='hidden'">`;
-
-function renderCards(){
-  $('#cards').innerHTML=TRIPS.map((t,i)=>{const c=calc(t);return `<button class="card${t.id===S.trip?' sel':''}" style="--c:${t.c}" data-trip="${t.id}" type="button" aria-pressed="${t.id===S.trip}">
-    ${img(t.card,'')}<div class="c-body"><div class="c-num">Option ${i+1}</div><h3>${t.name}</h3><div class="c-vibe">${t.vibe}</div><div class="c-meta num">${k(c.pts)} points · about ${fmt(c.total)} cash</div></div></button>`}).join('');
-}
-function renderTrip(){
-  const t=BY[S.trip], c=calc(t);
-  document.documentElement.style.setProperty('--accent',t.c);
-  $('#heroWord').textContent=t.name+'?';
-  const W=WALLET.amex+WALLET.cap;
-  $('#trip').innerHTML=`
-  <div class="t-head"><div class="eyebrow">${t.sub}</div><h2>${t.name}</h2><p>${t.blurb}</p></div>
-  <div class="stats">
-    <div class="stat"><b class="num">${c.nights} nights</b><span>${c.nights===t.nights?t.door:'with the extension'}</span></div>
-    <div class="stat"><b>${t.flight}</b><span>${t.flat||'Lie-flat both ways'}</span></div>
-    <div class="stat"><b class="num">${c.pts.toLocaleString('en-US')}</b><span>points for two, round trip</span></div>
-    <div class="stat"><b class="num">${fmt(c.total)}</b><span>cash for two, everything else</span></div>
-  </div>
-  <div><h3 class="sec">The route</h3><div class="route">${t.route.map(r=>r.length>1?`<div class="stop"><b>${r[0]}</b><span>${r[1]} night${r[1]>1?'s':''}</span></div>`:`<div class="leg">${r[0]}</div>`).join('')}</div></div>
-  <div class="controls">
-    <div class="box"><h4>Hotel level</h4>
-      <div class="seg" role="group" aria-label="Hotel level"><button type="button" data-tier="nice" aria-pressed="${S.tier==='nice'}">Nice</button><button type="button" data-tier="luxe" aria-pressed="${S.tier==='luxe'}">Full luxury</button></div>
-      <p style="color:var(--muted);font-size:.88rem">${t.tierNote?t.tierNote[S.tier]:S.tier==='nice'?'Well located four star hotels with character.':'Five star all the way: the famous names and the best rooms.'}</p>
-      ${t.seat&&t.seat.promo?`<h4 style="margin-top:6px">Flight price</h4><div class="seg" role="group" aria-label="Flight price"><button type="button" data-promo="1" aria-pressed="${S.promo}">Sale, 45k a seat</button><button type="button" data-promo="0" aria-pressed="${!S.promo}">Normal, 60k</button></div><p style="color:var(--muted);font-size:.88rem">The sale ends December 31 and needs sale seats on your dates.</p>`:''}
-      <p style="font-size:.92rem">${t.flightNote}</p>
-    </div>
-    <div class="box"><h4>Add the fun stuff</h4>
-      ${t.addons.map(a=>`<label class="opt"><input type="checkbox" id="ad-${t.id}-${a.id}" data-add="${t.id}:${a.id}" ${S.add[t.id+':'+a.id]?'checked':''}><span class="o-t">${a.t}<small>${a.d}</small></span><span class="o-p num">+${fmt(a.cash)}</span></label>`).join('')}
-    </div>
-  </div>
-  <div class="box"><h4>Your points</h4>
-    <div class="bar" role="img" aria-label="${k(c.amex)} Amex and ${k(c.cap)} Capital One used, ${k(c.left)} left"><i class="amex" style="width:${c.amex/W*100}%"></i><i class="cap" style="width:${c.cap/W*100}%"></i><i class="left" style="width:${c.left/W*100}%"></i></div>
-    <div class="legend num"><span><i style="background:#8fb8ff"></i>Amex used ${c.amex.toLocaleString('en-US')}</span><span><i style="background:var(--accent)"></i>Capital One used ${c.cap.toLocaleString('en-US')}</span><span><i style="background:#2b3140"></i>Left over ${c.left.toLocaleString('en-US')}</span></div>
-    <p style="font-size:.92rem;color:var(--muted)">${t.air?t.air.note.replace('{short}',fmt(c.fees)):`Four seats at ${c.seat.toLocaleString('en-US')} each. The leftover Capital One miles wipe ${fmt(c.credit)} of hotel and ${t.id==='greece'?'flight':'train'} charges off the card.`}</p>
-  </div>
-  <div class="box"><h4>What it costs, for two</h4><table>
-    <tr><td>${t.air?'Flights up front, both ways':'Business class flights'}</td><td class="pts">${c.pts.toLocaleString('en-US')} pts</td></tr>
-    <tr><td>${t.air?'Flight cost the points do not reach':'Taxes and fees on those tickets'}</td><td>${fmt(c.fees)}</td></tr>
-    ${t.position?`<tr><td>Phoenix to the departure city and back</td><td>${fmt(t.position)}</td></tr>`:''}
-    <tr><td>Hotels, ${t.nights} nights${S.tier==='luxe'?', full luxury':''}</td><td>${fmt(c.hotels)}</td></tr>
-    <tr><td>${t.movesLabel}</td><td>${fmt(t.moves)}</td></tr>
-    <tr><td>Planned excursions and the birthday dinner</td><td>${fmt(t.ex)}</td></tr>
-    <tr><td>Food and getting around</td><td>${fmt(c.food)}</td></tr>
-    ${c.on.map(a=>`<tr><td>${a.t}</td><td>${fmt(a.cash)}</td></tr>`).join('')}
-    ${c.credit>0?`<tr><td>Leftover points applied</td><td class="minus">-${fmt(c.credit)}</td></tr>`:''}
-    <tr class="tot"><td>Cash out of pocket</td><td>${fmt(c.total)}</td></tr></table>
-  </div>
-  <div><h3 class="sec">Day by day</h3><div class="days">${t.days.map((d,i)=>{const rows=d.slice(4).filter(x=>Array.isArray(x));const b=d.includes('bday');return `<details class="day"${i===1?' open':''}><summary><span class="d-n">${d[0]}${d[1]?' · '+d[1]:''}</span><span class="d-t"><b>${d[2]}${b?'<span class="bday">Birthday</span>':''}</b><span>${d[3]}</span></span><span class="chev">›</span></summary><div class="d-body">${rows.map(r=>r[0]==='Tip'?`<div class="tip">${r[1]}</div>`:`<div class="row"><em>${r[0]}</em><span>${r[1]}</span></div>`).join('')}</div></details>`}).join('')}</div></div>
-  <div><h3 class="sec">What it looks like</h3><div class="gal-wrap"><div class="gal" id="gal" tabindex="0">${t.gal.map(g=>`<figure class="shot">${img(g[0],g[1])}<figcaption>${g[1]}</figcaption></figure>`).join('')}</div><div class="gal-btns"><button type="button" data-gal="-1" aria-label="Previous photo">‹</button><button type="button" data-gal="1" aria-label="Next photo">›</button></div></div></div>
-  <div class="box"><h4>How to book the flights</h4><ol class="steps">${t.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div>
-  <div style="display:grid;gap:10px"><button class="pick" id="pick" type="button">This is the one</button><div class="picked" id="picked"></div></div>`;
-  showPicked();
-}
-function renderCmp(){
-  $('#cmp').innerHTML='<tr><th>Trip</th><th>Points</th><th>Cash for two</th><th>March weather</th><th>Best for</th></tr>'+TRIPS.map(t=>{const c=calc(t);return `<tr><td><b style="color:${t.c}">${t.name}</b><br><span style="color:var(--muted);font-size:.85rem">${c.nights} nights</span></td><td class="num">${c.pts.toLocaleString('en-US')}</td><td class="num">${fmt(c.total)}</td><td>${t.wx}</td><td>${t.best}</td></tr>`}).join('');
-}
-function render(){renderCards();renderTrip();renderCmp()}
-function showPicked(){let p=null;try{p=localStorage.getItem('trip-pick')}catch(e){} $('#picked').textContent=p&&BY[p]?'Picked: '+BY[p].name+'. Change your mind any time.':''}
-function select(id,scroll){if(!BY[id])return;S.trip=id;render();if(scroll)$('#trip').scrollIntoView({behavior:'smooth',block:'start'});if(location.hash!=='#'+id)history.replaceState(null,'','#'+id)}
-
-document.addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.trip)select(b.dataset.trip,true);
-  else if(b.dataset.tier){S.tier=b.dataset.tier;render()}
-  else if(b.dataset.promo){S.promo=b.dataset.promo==='1';render()}
-  else if(b.dataset.gal){const g=$('#gal');g.scrollBy({left:+b.dataset.gal*(g.querySelector('.shot').offsetWidth+12),behavior:'smooth'})}
-  else if(b.id==='pick'){try{localStorage.setItem('trip-pick',S.trip)}catch(e){} showPicked();confetti()}
-  else if(b.id==='fate'){const cs=[...document.querySelectorAll('.card')];let i=0,n=10+Math.floor(Math.random()*3);const tick=()=>{cs.forEach(c=>c.classList.remove('flash'));cs[i%cs.length].classList.add('flash');i++;if(i<n)setTimeout(tick,90+i*22);else select(cs[(i-1)%cs.length].dataset.trip,true)};tick()}
-});
-document.addEventListener('change',e=>{const a=e.target.dataset&&e.target.dataset.add;if(a){S.add[a]=e.target.checked;const y=scrollY;render();scrollTo(0,y)}});
-document.addEventListener('keydown',e=>{if(e.target.id==='gal'&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();e.target.scrollBy({left:(e.key==='ArrowRight'?1:-1)*300,behavior:'smooth'})}});
-addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(BY[id]&&id!==S.trip)select(id)});
-
-function confetti(){const cv=$('#confetti'),x=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;const cols=['#f4c06a','#4fd6e0','#ff9a76','#8fb8ff','#f4f1ec'];const P=[...Array(140)].map(()=>({x:innerWidth/2,y:innerHeight*.6,vx:(Math.random()-.5)*16,vy:-Math.random()*17-4,s:4+Math.random()*6,c:cols[Math.floor(Math.random()*5)],r:Math.random()*6}));let f=0;(function go(){x.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore()});if(++f<170)requestAnimationFrame(go);else x.clearRect(0,0,cv.width,cv.height)})()}
-
-function start(d){
-  if(d&&d.trip&&BY[d.trip])S=Object.assign(S,d);
-  const h=location.hash.slice(1);if(BY[h])S.trip=h;
-  $('#slides').innerHTML=TRIPS.map((t,i)=>`<img src="img/${t.hero}.jpg" alt="" class="${i===0?'on':''}" onerror="this.remove()">`).join('');
+const pic=(k,alt,lazy=true)=>`<img src="img/${k}.jpg" alt="${alt||''}"${lazy?' loading="lazy"':''} onerror="var f=this.closest('figure');f?f.remove():this.style.visibility='hidden'">`;
+function render(){
+  $('#slides').innerHTML=HERO.map((k,i)=>`<img src="img/${k}.jpg" alt="" class="${i?'':'on'}" onerror="this.remove()">`).join('');
   let si=0;setInterval(()=>{const im=[...document.querySelectorAll('#slides img')];if(im.length<2)return;im[si%im.length].classList.remove('on');si++;im[si%im.length].classList.add('on')},5200);
+  $('#stops').innerHTML=STOPS.map(s=>`<button class="stop" type="button" data-go="${s[0]}">${pic(s[3],'')}<span><i>${s[2]}</i><b>${s[1]}</b></span></button>`).join('');
+  $('#trip').innerHTML=CH.map(c=>`<section class="chap" id="${c.id}"><div class="eyebrow">${c.sub}</div><h3>${c.name}</h3>${c.stay?`<p class="stay">${c.stay}</p>`:''}</section><div class="days">${c.days.map(d=>{
+    const ms=d[5];
+    return `<details class="day" id="day${d[0]}"><summary>${pic(d[4],d[2],d[0]>2)}<div class="s-top"><span class="pill">Day ${d[0]} · ${d[1]}</span>${d[6]==='bday'?'<span class="pill bd">Birthday</span>':''}</div><div class="s-in"><h4>${d[2]}</h4><p>${d[3]}</p><span class="open"><span class="o1">Open the day</span><span class="o2">Close</span></span></div></summary><div class="body">${ms.map(m=>m[0]==='Note'?`<div class="note">${m[1]}</div>`:`<div class="mo${m[2]?'':' wide'}">${m[2]?`<figure>${pic(m[2],m[3])}<figcaption>${m[3]||''}</figcaption></figure>`:''}<div class="when">${m[0]}</div><p>${m[1]}</p></div>`).join('')}</div></details>`}).join('')}</div>`).join('');
   fetch('credits.json').then(r=>r.json()).then(c=>{$('#credits').innerHTML=c.map(x=>`<li><a href="${x.page}">${x.title}</a>, ${x.license}, via Wikimedia Commons</li>`).join('')}).catch(()=>{});
-  render();
 }
-window.claude?.hot?.snapshot?.(()=>S);
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){const el=document.getElementById(g.dataset.go);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(e.target.closest('#all')){const ds=[...document.querySelectorAll('details.day')];const open=ds.some(d=>!d.open);ds.forEach(d=>d.open=open);$('#all').textContent=open?'Close every day':'Open every day'}
+});
+render();
 </script>
 </body>
 </html>

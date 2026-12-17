@@ -12,42 +12,6 @@
   "license": "CC BY-SA 3.0"
  },
  {
-  "key": "eu-alps",
-  "title": "1 lauterbrunnen valley wengen 2022.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:1_lauterbrunnen_valley_wengen_2022.jpg",
-  "license": "CC BY-SA 4.0"
- },
- {
-  "key": "eu-jungfrau",
-  "title": "Snow in Grindelwald.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Snow_in_Grindelwald.jpg",
-  "license": "CC BY 2.0"
- },
- {
-  "key": "eu-como",
-  "title": "Varenna, Lake Como 1.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Varenna,_Lake_Como_1.jpg",
-  "license": "CC BY 2.0"
- },
- {
-  "key": "eu-florence",
-  "title": "The Cathedral panoramic view from Vecchio Palace Florence Italy.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:The_Cathedral_panoramic_view_from_Vecchio_Palace_Florence_Italy.jpg",
-  "license": "Public domain"
- },
- {
-  "key": "eu-tuscany",
-  "title": "Cypress avenue at Via Cassia in Val d'Orcia.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Cypress_avenue_at_Via_Cassia_in_Val_d%27Orcia.jpg",
-  "license": "CC BY 2.0"
- },
- {
-  "key": "eu-rome",
-  "title": "Colosseum in Rome-April 2007-1- copie 2B.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Colosseum_in_Rome-April_2007-1-_copie_2B.jpg",
-  "license": "CC BY-SA 2.5"
- },
- {
   "key": "gr-oia",
   "title": "1000 Three domes of Oia in Santorini Photo by Giles Laurent.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:1000_Three_domes_of_Oia_in_Santorini_Photo_by_Giles_Laurent.jpg",
@@ -118,5 +82,119 @@
   "title": "Greece Cape Sounion BW 2017-10-09 10-06-31.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Greece_Cape_Sounion_BW_2017-10-09_10-06-31.jpg",
   "license": "CC BY-SA 3.0"
+ },
+ {
+  "key": "x-plane",
+  "title": "Air France Airbus A350-900 F-HUVH departing Boston July 2026 1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Air_France_Airbus_A350-900_F-HUVH_departing_Boston_July_2026_1.jpg",
+  "license": "CC BY 4.0"
+ },
+ {
+  "key": "x-phx",
+  "title": "Saguaro cactus on Camelback Mountain.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Saguaro_cactus_on_Camelback_Mountain.jpg",
+  "license": "CC BY 4.0"
+ },
+ {
+  "key": "x-seine",
+  "title": "Eiffel Tower and Pont Alexandre III at night.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_and_Pont_Alexandre_III_at_night.jpg",
+  "license": "CC BY 2.0"
+ },
+ {
+  "key": "x-sacre",
+  "title": "Paris - Basilique du Sacré-Cœur de Montmartre - 2025-09-30 23-31-57 001.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Paris_-_Basilique_du_Sacr%C3%A9-C%C5%93ur_de_Montmartre_-_2025-09-30_23-31-57_001.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "key": "x-cafe",
+  "title": "Terrace cafe, Rue de Buci, Paris July 2010.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Terrace_cafe,_Rue_de_Buci,_Paris_July_2010.jpg",
+  "license": "CC BY 2.0"
+ },
+ {
+  "key": "gr-night",
+  "title": "Acropolis Of Athens Greece 04.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Acropolis_Of_Athens_Greece_04.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "key": "gr-corinth",
+  "title": "6343 Meter lang ist der 1893 fertiggestellte Kanal von Corinth. 11.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:6343_Meter_lang_ist_der_1893_fertiggestellte_Kanal_von_Corinth._11.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "key": "gr-mycenae",
+  "title": "Mykene BW 2017-10-10 13-23-40.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mykene_BW_2017-10-10_13-23-40.jpg",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "key": "gr-terrace",
+  "title": "Santorin (GR), Fira -- 2017 -- 2598.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Santorin_(GR),_Fira_--_2017_--_2598.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "key": "gr-bougain",
+  "title": "Santorini, Route 9, 22M8931, Imerovigli, view to Fira.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Santorini,_Route_9,_22M8931,_Imerovigli,_view_to_Fira.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "key": "gr-nafplio",
+  "title": "The castle of Akronaplia and the old town of Nafplio from the fortress of Palamidi on 30 March 2019.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:The_castle_of_Akronaplia_and_the_old_town_of_Nafplio_from_the_fortress_of_Palamidi_on_30_March_2019.jpg",
+  "license": "CC0"
+ },
+ {
+  "key": "gr-palamidi",
+  "title": "Ναύπλιο, Ελλάδα, Nafplio, view from Pirgos Palamidi - panoramio.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:%CE%9D%CE%B1%CF%8D%CF%80%CE%BB%CE%B9%CE%BF,_%CE%95%CE%BB%CE%BB%CE%AC%CE%B4%CE%B1,_Nafplio,_view_from_Pirgos_Palamidi_-_panoramio.jpg",
+  "license": "CC BY 3.0"
+ },
+ {
+  "key": "gr-redbeach",
+  "title": "Red Beach - Panorama - Santorini - Grecia - agosto 2018.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Red_Beach_-_Panorama_-_Santorini_-_Grecia_-_agosto_2018.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "key": "gr-boat",
+  "title": "Red Beach in Santorini.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Red_Beach_in_Santorini.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "key": "gr-caryatids",
+  "title": "2016-08-03 Greece, Athens, Acropolis, Erechtheion DSC 9880 DxO 2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:2016-08-03_Greece,_Athens,_Acropolis,_Erechtheion_DSC_9880_DxO_2.jpg",
+  "license": "CC BY 4.0"
+ },
+ {
+  "key": "gr-monast",
+  "title": "Monastiraki Square and the Acropolis in Summer.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Monastiraki_Square_and_the_Acropolis_in_Summer.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "key": "gr-delphi2",
+  "title": "Ancient Greek theatre of Delphi 02.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ancient_Greek_theatre_of_Delphi_02.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "key": "gr-arachova",
+  "title": "Arachova2015.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Arachova2015.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "key": "gr-wine",
+  "title": "Old vines at Domaine Sigalas in Santorini, Greece.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Old_vines_at_Domaine_Sigalas_in_Santorini,_Greece.jpg",
+  "license": "CC BY-SA 4.0"
  }
 ]
