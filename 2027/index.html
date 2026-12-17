@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lie-flat trip picker</title>
-<meta name="claude:search" content="An interactive trip planner comparing three ten night trips for two flown in lie-flat business class on credit card points: Europe, Dubai and South Africa. Pick a trip, switch hotel level, tick add-ons and watch the points and cash totals update, with a day by day plan and booking steps. Dark photo-led travel page, itinerary chooser, vacation planner.">
+<meta name="claude:search" content="An interactive trip planner comparing two ten night trips for two flown in lie-flat business class on credit card points: Europe or the Maldives. Pick a trip, switch hotel level, tick add-ons and watch the points and cash totals update, with a day by day plan and booking steps. Dark photo-led travel page, itinerary chooser, vacation planner.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700;800&display=swap">
 <style>
-/* Layout idea: photo hero, a points wallet, three trip cards, then one live trip panel whose numbers react to every control. Single dark theme by choice. */
+/* Layout idea: photo hero, a points wallet, two trip cards, then one live trip panel whose numbers react to every control. Single dark theme by choice. */
 :root{
   --bg:#0b0d12; --panel:#12151d; --ink:#f4f1ec; --muted:#a9adb8; --line:rgba(255,255,255,.12);
-  --eu:#f4c06a; --db:#ff8a5b; --sa:#7fd6a0; --accent:var(--eu);
+  --eu:#f4c06a; --db:#ff8a5b; --sa:#7fd6a0; --mv:#4fd6e0; --accent:var(--eu);
   --display:"Gloock","Didot",Georgia,serif; --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:dark;
 }
@@ -53,8 +53,8 @@ a{color:var(--accent)}
 .intro{padding-block:64px 26px;display:grid;gap:12px;max-width:720px}
 .intro h2{font-size:clamp(2rem,6vw,3.2rem)}
 .intro p{color:var(--muted)}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{position:relative;border:2px solid transparent;padding:0;border-radius:22px;overflow:hidden;aspect-ratio:3/4;background:#111;text-align:left;isolation:isolate;transition:border-color .3s,transform .3s}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{position:relative;border:2px solid transparent;padding:0;border-radius:22px;overflow:hidden;aspect-ratio:4/3;background:#111;text-align:left;isolation:isolate;transition:border-color .3s,transform .3s}
 .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .card:hover img{transform:scale(1.07)}
 .card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,.05) 60%);z-index:1}
@@ -170,7 +170,7 @@ ol.steps li::marker{color:var(--accent);font-weight:800}
   <div class="hero-in">
     <div class="eyebrow">March 2027 · Two lie-flat seats · Paid with points</div>
     <h1>How about <em id="heroWord">Europe?</em></h1>
-    <p class="sub">Three trips, ten nights each, business class both ways. Tap one and build it your way.</p>
+    <p class="sub">Two trips, ten nights each, business class both ways. Tap one and build it your way.</p>
   </div>
 </header>
 
@@ -210,7 +210,7 @@ const WALLET={amex:100000,cap:350000};
 const TRIPS=[
 {id:'europe',c:'var(--eu)',name:'Europe',sub:'Paris, the Alps and Italy',vibe:'Paris lights, snowy Alps, Lake Como, Tuscan wine, Rome',
  hero:'eu-paris',card:'eu-jungfrau',nights:10,door:'12 days door to door',
- blurb:'The only one with a nonstop from Phoenix. Land in Paris, ride trains through the Swiss Alps to Lake Como, eat your way down Italy, fly home from Rome.',
+ blurb:'The one with a nonstop from Phoenix. Land in Paris, ride trains through the Swiss Alps to Lake Como, eat your way down Italy, fly home from Rome.',
  flight:'Air France, nonstop',seat:{promo:45000,std:60000},fees:1200,position:0,
  flightNote:'Phoenix to Paris nonstop in a lie-flat suite, about 10 hours. Home from Rome with a short hop to Paris.',
  route:[['Paris',3],['TGV + mountain train, 6 h'],['Grindelwald',2],['Scenic train, 5 h'],['Lake Como',1],['Train, 3.5 h'],['Florence',2],['Fast train, 1.5 h'],['Rome',2]],
@@ -238,64 +238,36 @@ const TRIPS=[
  steps:['Open a free Flying Blue account at airfrance.us. One account can book both seats.','Search Phoenix to Paris, one way, 2 passengers, Business, paying with Miles. Use the month view and look for 45,000 mile days. The Phoenix flight runs about three days a week in winter, so check which days.','Search the way home separately: Rome to Phoenix. It should price the same and connect in Paris.','Only when both directions show for two, transfer points: all 100,000 Amex first, then Capital One for the rest. Both arrive right away.','Book and pay the taxes, about $600 per person round trip.','Sale seats cannot be changed, so lock the dates before you book. If sale days are gone, the normal 60,000 price still fits your points.'],
  best:'Variety. Four very different places and the easiest flights.',wx:'Paris 55°F, Alps snowy, Italy 60°F'},
 
-{id:'dubai',c:'var(--db)',name:'Dubai',sub:'with the desert and Abu Dhabi',vibe:'Tallest tower on earth, desert dunes, beach clubs, wild luxury',
- hero:'db-skyline',card:'db-desert',nights:10,door:'12 days door to door',
- blurb:'Sunshine guaranteed. A sky-high city, a night in the dunes, the white marble mosque in Abu Dhabi and a finish on the Palm. Tick the Maldives to end it over the water.',
- flight:'Qatar Qsuite',seat:{std:75000},fees:1400,position:500,
- flightNote:'Qatar Airways Qsuite: a private suite with a closing door, and the middle pair turns into a double bed. Flies from Los Angeles, Dallas or Seattle, so there is a short hop from Phoenix first.',
- route:[['Downtown Dubai',4],['Car, 1 h'],['Desert resort',1],['Car, 1.5 h'],['Abu Dhabi',2],['Car, 1.5 h'],['Palm Jumeirah',3]],
- hotels:{nice:3550,luxe:8500},moves:450,movesLabel:'Drivers and taxis, Dubai to Abu Dhabi and back',ex:1550,food:{nice:1900,luxe:3400},
+{id:'maldives',c:'var(--mv)',name:'Maldives',sub:'Two islands, ten nights over the water',vibe:'Overwater villa, seaplanes, whale sharks, water the color of a swimming pool',
+ hero:'mv-villas',card:'mv-aerial',nights:10,door:'14 days door to door',
+ blurb:'The do-nothing trip, done properly. Five nights on a far atoll you reach by seaplane, where whale sharks live all year, then five nights in a villa on stilts over the lagoon. March is the best weather month there is.',
+ flight:'Qatar Qsuite',seat:{std:85000},fees:1400,position:500,
+ flightNote:'Qatar Airways Qsuite: a private suite with a closing door, and the middle pair turns into a double bed. It flies from Los Angeles, Dallas or Seattle to Doha, then a second lie-flat flight to the Maldives. There is a short hop from Phoenix first.',
+ route:[['South Ari Atoll',5],['Seaplane back to Male, then speedboat, about 2 h'],['North Male Atoll, overwater villa',5]],
+ hotels:{nice:5000,luxe:14000},moves:1700,movesLabel:'Seaplane round trip to the first island, speedboat to the second',ex:800,food:{nice:2400,luxe:4000},
  addons:[
-  {id:'sky',t:'Skydive over the Palm',d:'Two tandem jumps with video. The famous one.',cash:1500},
-  {id:'yacht',t:'Private yacht at sunset',d:'Two hours around the Marina and the Palm',cash:450},
-  {id:'heli',t:'Helicopter over the city',d:'17 minutes past Burj Khalifa and Burj Al Arab',cash:520},
-  {id:'bal',t:'Sunrise balloon over the dunes',d:'With falcons flying alongside',cash:600},
-  {id:'mald',t:'Add the Maldives, 4 nights',d:'Overwater villa, seaplane in, fly home from there',cash:6000,pts:20000,nights:4}],
+  {id:'whale',t:'Swim with whale sharks',d:'Private boat with a spotter. South Ari is one of the few places they stay all year.',cash:450},
+  {id:'sand',t:'Private sandbank dinner',d:'Dropped on a strip of sand in the ocean with a chef, at sunset',cash:650},
+  {id:'dive',t:'First scuba dive for two',d:'No license needed. An instructor takes you down on the house reef.',cash:380},
+  {id:'spa',t:'Overwater couples spa',d:'90 minutes with a glass floor over the reef',cash:480},
+  {id:'under',t:'Lunch at an underwater restaurant',d:'Glass walls, 16 feet down, fish going by',cash:600},
+  {id:'doha',t:'Break the trip in Doha, 1 night',d:'Sleep in a real bed on the way out, see the souk and the skyline',cash:350,nights:1}],
  days:[
-  ['Day 1','','Fly to Doha','Phoenix hop, then the Qsuite',['Day','Short flight to Los Angeles or Dallas, then about 15 hours in your own suite.'],['Tip','Ask for the middle seats facing backward. Those are the ones that join into a double bed.']],
-  ['Day 2','','Land in Dubai','One hour hop from Doha',['Evening','Check in Downtown with the Burj Khalifa out the window. Watch the fountain show and sleep.']],
-  ['Day 3','','Downtown','Top of the world at sunset',['Afternoon','Dubai Mall and its aquarium.'],['Evening','Burj Khalifa level 148 at sunset, dinner beside the fountains.']],
-  ['Day 4','','Old Dubai','Souks, the Creek, a 1 dirham boat',['Morning','Al Fahidi old quarter, breakfast at Arabian Tea House.'],['Afternoon','Cross the Creek on a wooden abra, then the gold and spice souks.'],['Evening','Museum of the Future.']],
-  ['Day 5','','Beach club day','Pool in the sky, Marina at night',['Day','Aura Skypool, the 360 degree infinity pool 50 floors up, or a beach club on the Palm.'],['Evening','Yacht at sunset if you ticked it, dinner in the Marina.']],
-  ['Day 6','','Into the desert','A night in the dunes',['Afternoon','Check into a desert resort. Heritage safari in vintage Land Rovers, falconry at golden hour.'],['Evening','Dinner under the stars.']],
-  ['Day 7','','Abu Dhabi','Balloon at dawn, Louvre by the sea',['Morning','Sunrise balloon if you ticked it, then drive to Abu Dhabi.'],['Afternoon','Louvre Abu Dhabi under its floating dome.']],
-  ['Day 8','','The Grand Mosque','White marble at golden hour',['Day','Ferrari World and the fastest roller coaster on earth, or the presidential palace.'],['Evening','Sheikh Zayed Grand Mosque as the lights come on.'],['Tip','Shoulders and knees covered at the mosque. They lend robes if needed.']],
-  ['Day 9','','The Palm','Waterpark, spa, birthday dinner',['Day','Move to Palm Jumeirah. Aquaventure waterpark or the spa.'],['Evening','Birthday dinner at the underwater restaurant.'],'bday'],
-  ['Day 10','','Big thrills','Jump out of a plane, or do not',['Morning','Skydive over the Palm if you ticked it.'],['Afternoon','Madinat Jumeirah canals and the Burj Al Arab view.'],['Evening','Sunset on Kite Beach.']],
-  ['Day 11','','Free day','Your call',['Day','Hatta mountains for kayaking, more beach, or shopping.']],
-  ['Day 12','','Home','Or on to the Maldives',['Day','Fly Dubai to Doha to the US. With the Maldives ticked, it is a 4 hour flight south and four nights over the lagoon first.']]],
- gal:[['db-night','Burj Khalifa and Downtown at night'],['db-oldtown','Dubai Creek'],['db-marina','Dubai Marina'],['db-desert','The dunes at sunset'],['db-palm','Palm Jumeirah'],['db-maldives','The Maldives add-on']],
- steps:['Open a free Qatar Airways Privilege Club account. The points there are called Avios.','On qatarairways.com tick "Book using Avios". Search Los Angeles, Dallas or Seattle to Dubai, 2 passengers, Business.','You want the 75,000 price. If it shows about 150,000 that is the Flexi price, skip that date.','Seats for two at the low price are scarce three months out. Check several dates and all three cities.','When both directions show, transfer 100,000 Amex plus 200,000 Capital One to Qatar and book. Fees run about $350 per person each way.','Buy the Phoenix hop last, with cash or leftover miles, and leave 4 hours or more to connect.','Backup: Emirates flies Los Angeles to Dubai nonstop with more seats, but it costs far more points and cash.'],
- best:'Guaranteed sun, zero effort, big wow moments.',wx:'82°F and sunny every day'},
-
-{id:'south-africa',c:'var(--sa)',name:'South Africa',sub:'Cape Town, wine country, safari',vibe:'Table Mountain, penguins, vineyards, lions at sunrise',
- hero:'sa-capetown',card:'sa-lions',nights:10,door:'14 days door to door',
- blurb:'My pick for the really dope one. One of the best looking cities on earth, wine country an hour away, then three nights on safari watching the Big Five from an open truck.',
- flight:'Qatar Qsuite',seat:{std:95000},fees:1400,position:500,
- flightNote:'Qatar Airways Qsuite to Doha, then a second lie-flat flight down to Cape Town. It is the longest journey of the three. Home from Johannesburg.',
- route:[['Cape Town',5],['Drive, 1 h'],['Franschhoek',2],['Flight, 2.5 h'],['Kruger safari lodge',3]],
- hotels:{nice:5400,luxe:11700},moves:1200,movesLabel:'Flights to the safari and Johannesburg, rental car',ex:700,food:{nice:1200,luxe:2000},
- addons:[
-  {id:'heli',t:'Helicopter around the Cape',d:'Table Mountain and the Twelve Apostles from the air',cash:420},
-  {id:'shark',t:'Cage dive with sharks',d:'Full day from Gansbaai',cash:380},
-  {id:'lodge',t:'Upgrade to a top Sabi Sand lodge',d:'The best leopard viewing in Africa, private plunge pool',cash:2400},
-  {id:'vic',t:'Add Victoria Falls, 2 nights',d:'The largest waterfall on earth, sunset river cruise',cash:1900,nights:2}],
- days:[
-  ['Days 1-2','','Fly to Cape Town','Two lie-flat flights via Doha',['Day','Phoenix hop, then the Qsuite to Doha and a second flat bed down the length of Africa.'],['Tip','It is long. Sleep on the first flight and you land close to local time.']],
-  ['Day 3','','Hello, Cape Town','Sunset at Camps Bay',['Afternoon','Land late morning, check in, walk the V&A Waterfront.'],['Evening','Sundowners at Camps Bay with the Twelve Apostles behind you.']],
-  ['Day 4','','Table Mountain','Up first thing, colors after',['Morning','Cable car up Table Mountain before the cloud rolls in.'],['Afternoon','The painted houses of Bo-Kaap, lunch in town.']],
-  ['Day 5','','The Cape Peninsula','The best coastal drive there is',['Day','Chapman\'s Peak Drive, the Cape of Good Hope, then the penguin colony at Boulders Beach.'],['Tip','They drive on the left. It is easy, the roads are empty and wide.']],
-  ['Day 6','','Thrill day','Sharks, helicopter, or a sunrise hike',['Day','Shark cage dive or helicopter if you ticked them. Otherwise hike Lion\'s Head at sunrise and take the afternoon off.']],
-  ['Day 7','','Slow Cape day','Gardens, beach, long lunch',['Day','Kirstenbosch gardens, Constantia wine farms, Clifton beach.'],['Evening','Dinner on Bree Street.']],
-  ['Day 8','','Wine country','Franschhoek by tram',['Day','One hour drive to Franschhoek. Ride the wine tram between estates.']],
-  ['Day 9','','Vineyards and a big dinner','Stellenbosch and Babylonstoren',['Day','Babylonstoren farm and gardens, tastings in Stellenbosch.'],['Evening','Birthday dinner at one of the best restaurants in the country.'],'bday'],
-  ['Day 10','','Fly to the bush','First game drive by sunset',['Day','Fly to the Kruger area, lunch at the lodge.'],['Evening','First drive in an open Land Cruiser, drinks in the bush as the sun drops.']],
-  ['Day 11','','Safari','Dawn and dusk, the Big Five',['Morning','Up before sunrise for lions and leopards while it is cool.'],['Evening','Second drive, dinner around the fire.'],['Tip','Lodge price includes all meals, drinks and two drives a day.']],
-  ['Day 12','','Safari','On foot with a ranger',['Morning','Walking safari, tracking on foot.'],['Evening','Last sunset drive.']],
-  ['Days 13-14','','Home','Via Johannesburg and Doha',['Day','Final dawn drive, short flight to Johannesburg, then the Qsuite home overnight.']]],
- gal:[['sa-capetown','Cape Town and Table Mountain'],['sa-chapman','Chapman\'s Peak Drive'],['sa-penguins','Penguins at Boulders Beach'],['sa-winelands','Franschhoek wine country'],['sa-lions','Lions in Kruger'],['sa-elephant','Elephants'],['sa-leopard','Leopard in Sabi Sand']],
- steps:['Open a free Qatar Airways Privilege Club account.','On qatarairways.com tick "Book using Avios". Search Los Angeles, Dallas or Seattle to Cape Town, 2 passengers, Business. The price you want is 95,000 each.','Search home from Johannesburg to the same US city.','This one uses 380,000 of the 450,000 points, so there is little left over for hotels.','When both directions show, transfer 100,000 Amex plus 280,000 Capital One to Qatar and book. Fees about $350 per person each way.','Book the safari lodge right after flights. The good ones fill early.','Kruger is a low risk malaria area in March. Ask a doctor about tablets a few weeks before.'],
- best:'The most unforgettable. Wildlife, scenery and food.',wx:'Cape Town 77°F and dry, safari 85°F and green'}
+  ['Days 1-2','','Fly to the Maldives','Phoenix hop, then two lie-flat flights',['Day','Short flight to Los Angeles or Dallas, about 15 hours in your own suite to Doha, then 4.5 hours down to Male.'],['Tip','Ask for the middle seats facing backward. Those are the ones that join into a double bed.']],
+  ['Day 3','','Seaplane to South Ari','Barefoot from the moment you land',['Morning','Land in Male and walk to the seaplane terminal. Thirty minutes low over the atolls, the best flight of the trip.'],['Afternoon','Shoes off, check in, first swim before lunch.'],['Tip','Seaplanes only fly in daylight. Pick a flight that lands in Male before about 3 pm or you spend a night by the airport.']],
+  ['Day 4','','The house reef','Snorkel straight off the beach',['Day','Mask and fins from the dive shop, then turtles, reef sharks and a thousand fish a few kicks from your villa.'],['Evening','Sunset drinks with your feet in the sand.']],
+  ['Day 5','','Whale shark day','The biggest fish in the sea',['Morning','Boat out along the reef edge with a spotter. If you ticked it, you are in the water next to one.'],['Afternoon','Sleep it off in a hammock.']],
+  ['Day 6','','Sandbank','An island that is only sand',['Day','Boat to a sandbank for a picnic and a swim with nobody else in sight.'],['Evening','Private dinner out there if you ticked it.']],
+  ['Day 7','','Do nothing, or go under','Your call',['Day','First scuba dive if you ticked it. Otherwise paddleboard, kayak, nap, repeat.'],['Evening','Night snorkel or stargazing. There is no light pollution out here.']],
+  ['Day 8','','Move to the overwater villa','Seaplane back, speedboat out',['Day','Fly back to Male and take the resort speedboat to North Male Atoll. By mid afternoon you are on your own deck with a ladder into the lagoon.']],
+  ['Day 9','','Life on stilts','Coffee, jump in, repeat',['Day','Breakfast on the deck, swim off your ladder, spa if you ticked it.'],['Evening','Sunset from the overwater bar.']],
+  ['Day 10','','Birthday','Dolphins, then the big dinner',['Afternoon','Sunset cruise on a wooden dhoni. Spinner dolphins show up most evenings.'],['Evening','Birthday dinner on the beach, or underwater if you ticked it.'],'bday'],
+  ['Day 11','','Out on the water','Jet skis, surf, or a local island',['Day','Jet ski or parasail, a surf lesson, or a visit to a local island for a look at real Maldivian life.']],
+  ['Day 12','','Last full day','Soak it up',['Day','One more snorkel, one more nap, one more sunset.'],['Evening','Farewell dinner over the water.']],
+  ['Days 13-14','','Home','Male to Doha to the US',['Day','Speedboat to the airport, then the Qsuite home. You land the day after you leave.']]],
+ gal:[['mv-villas','A walkway out to the water villas'],['mv-atolls','The atolls from the seaplane window'],['mv-seaplane','Your ride to the first island'],['mv-beach','The beach'],['mv-deck','The lagoon from the deck'],['mv-whaleshark','Swimming with a whale shark'],['mv-manta','Manta ray'],['mv-turtle','Turtle on the house reef'],['mv-sandbank','A sandbank in the middle of the ocean'],['mv-sunset','Sunset']],
+ steps:['Open a free Qatar Airways Privilege Club account. The points there are called Avios.','On qatarairways.com tick "Book using Avios". Search Los Angeles, Dallas or Seattle to Male (MLE), 2 passengers, Business.','You want the 85,000 price. Busy dates can show 102,000, which still fits your points. If it shows about 170,000 that is the Flexi price, skip that date.','Seats for two at the low price are scarce three months out. Check several dates and all three cities, and search the way home separately.','When both directions show, transfer 100,000 Amex plus 240,000 Capital One to Qatar and book. Fees run about $350 per person each way, and Qatar may add about $100 a flight to choose seats.','Book the two resorts next, and have each one book your seaplane or speedboat. They need your flight numbers.','Buy the Phoenix hop last, with cash or leftover miles, and leave 4 hours or more to connect.'],
+ best:'Pure switch-off. The best beach and water on earth, and nothing to plan.',wx:'86°F, dry and sunny, water 84°F'}
 ];
 const BY=Object.fromEntries(TRIPS.map(t=>[t.id,t]));
 let S={trip:'europe',tier:'nice',promo:true,add:{}};
@@ -378,13 +350,13 @@ document.addEventListener('click',e=>{
   else if(b.dataset.promo){S.promo=b.dataset.promo==='1';render()}
   else if(b.dataset.gal){const g=$('#gal');g.scrollBy({left:+b.dataset.gal*(g.querySelector('.shot').offsetWidth+12),behavior:'smooth'})}
   else if(b.id==='pick'){try{localStorage.setItem('trip-pick',S.trip)}catch(e){} showPicked();confetti()}
-  else if(b.id==='fate'){const cs=[...document.querySelectorAll('.card')];let i=0,n=10+Math.floor(Math.random()*3);const tick=()=>{cs.forEach(c=>c.classList.remove('flash'));cs[i%3].classList.add('flash');i++;if(i<n)setTimeout(tick,90+i*22);else select(cs[(i-1)%3].dataset.trip,true)};tick()}
+  else if(b.id==='fate'){const cs=[...document.querySelectorAll('.card')];let i=0,n=10+Math.floor(Math.random()*3);const tick=()=>{cs.forEach(c=>c.classList.remove('flash'));cs[i%cs.length].classList.add('flash');i++;if(i<n)setTimeout(tick,90+i*22);else select(cs[(i-1)%cs.length].dataset.trip,true)};tick()}
 });
 document.addEventListener('change',e=>{const a=e.target.dataset&&e.target.dataset.add;if(a){S.add[a]=e.target.checked;const y=scrollY;render();scrollTo(0,y)}});
 document.addEventListener('keydown',e=>{if(e.target.id==='gal'&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();e.target.scrollBy({left:(e.key==='ArrowRight'?1:-1)*300,behavior:'smooth'})}});
 addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(BY[id]&&id!==S.trip)select(id)});
 
-function confetti(){const cv=$('#confetti'),x=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;const cols=['#f4c06a','#ff8a5b','#7fd6a0','#8fb8ff','#f4f1ec'];const P=[...Array(140)].map(()=>({x:innerWidth/2,y:innerHeight*.6,vx:(Math.random()-.5)*16,vy:-Math.random()*17-4,s:4+Math.random()*6,c:cols[Math.floor(Math.random()*5)],r:Math.random()*6}));let f=0;(function go(){x.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore()});if(++f<170)requestAnimationFrame(go);else x.clearRect(0,0,cv.width,cv.height)})()}
+function confetti(){const cv=$('#confetti'),x=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;const cols=['#f4c06a','#4fd6e0','#7fd6a0','#8fb8ff','#f4f1ec'];const P=[...Array(140)].map(()=>({x:innerWidth/2,y:innerHeight*.6,vx:(Math.random()-.5)*16,vy:-Math.random()*17-4,s:4+Math.random()*6,c:cols[Math.floor(Math.random()*5)],r:Math.random()*6}));let f=0;(function go(){x.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore()});if(++f<170)requestAnimationFrame(go);else x.clearRect(0,0,cv.width,cv.height)})()}
 
 function start(d){
   if(d&&d.trip&&BY[d.trip])S=Object.assign(S,d);
